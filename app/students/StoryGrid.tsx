@@ -17,7 +17,7 @@ export default function StoryGrid() {
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,300px),1fr))', gap: '40px 24px' }}>
         {stories.map((s, i) => ({ s, i })).filter(({ s }) => f === 'All' || s.cat === f).map(({ s, i }) => (
-          <button key={s.title} type="button" className="unbutton card-link" onClick={() => setOpen(i)} style={{ display: 'flex', flexDirection: 'column', gap: 14, color: 'var(--forest)', textAlign: 'left' }}>
+          <button key={s.title} type="button" className="unbutton card-link" onClick={() => setOpen(i)} style={{ display: 'flex', flexDirection: 'column', gap: 14, color: 'var(--head)', textAlign: 'left' }}>
             <div className="ph zoom" style={{ aspectRatio: '4/3', width: '100%' }} />
             <span className="eyebrow" style={{ fontSize: 11, letterSpacing: '.3em' }}>{s.cat}</span>
             <span className="serif" style={{ fontWeight: 500, fontSize: 26, lineHeight: 1.1 }}>{s.title}</span>

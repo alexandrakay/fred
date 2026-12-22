@@ -1,6 +1,6 @@
 import { ogCard, ogSize, ogContentType } from '@/lib/og';
 
-export const alt = 'Book a Lesson';
+export const alt = 'Contact Frederique Bruell Golf';
 export const size = ogSize;
 export const contentType = ogContentType;
 
