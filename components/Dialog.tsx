@@ -32,7 +32,7 @@ export function VideoPlaceholder({ title }: { title: string }) {
         <span className="play pulse">▶</span>
         <span>Video from Frederique's lessons goes here</span>
       </div>
-      <h2 className="serif" style={{ margin: 0, fontWeight: 500, fontSize: 'clamp(26px,3vw,38px)', lineHeight: 1.1, color: 'var(--forest)' }}>{title}</h2>
+      <h2 className="serif" style={{ margin: 0, fontWeight: 500, fontSize: 'clamp(26px,3vw,38px)', lineHeight: 1.1, color: 'var(--head)' }}>{title}</h2>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { pageMeta } from '@/lib/seo';
 import Reveal from '@/components/Reveal';
-import Placeholder from '@/components/Placeholder';
+import Photo from '@/components/Photo';
 import { principles } from '@/lib/content';
 
 export const metadata = pageMeta({ title: 'About Frederique Bruell', description: "Former Elon University Division I captain and 2008 Women's Ohio State Amateur Champion, now coaching golfers in Melbourne, FL.", path: '/about' });
@@ -24,7 +24,7 @@ export default function About() {
           <h1 className="h1">A competitor who coaches <span className="script hl hl-script">the person.</span></h1>
           <p className="lead">Frederique Bruell played Division I golf, won a state amateur title, and spent eight years competing professionally. Now she teaches golfers across Brevard and Seminole Counties, starting every lesson with how you move and what you want from the game.</p>
         </Reveal>
-        <Reveal delay={120}><Placeholder label="PORTRAIT · FREDERIQUE" style={{ height: 'min(76vh,720px)' }} /></Reveal>
+        <Reveal delay={120}><Photo name="videoReview" priority sizes="(max-width:900px) 100vw, 58vw" position="50% 35%" style={{ height: 'min(76vh,720px)' }} /></Reveal>
       </section>
 
       <section className="wrap section label-col">
@@ -44,7 +44,7 @@ export default function About() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 56 }}>
           <Reveal as="p" className="statement">Some golfers can't feel the move a coach describes. Frederique keeps looking for the cue that works for <em>your</em> body, and keeps the swing sustainable for years of golf.</Reveal>
           <Reveal delay={120} className="auto-grid">
-            {principles.map(p => <div key={p.title}><h3 style={{ margin: '0 0 8px', fontSize: 17, fontWeight: 600, color: 'var(--forest)' }}>{p.title}</h3><p style={{ margin: 0, fontSize: 15, lineHeight: 1.65, color: 'var(--muted)' }}>{p.body}</p></div>)}
+            {principles.map(p => <div key={p.title}><h3 style={{ margin: '0 0 8px', fontSize: 17, fontWeight: 600, color: 'var(--head)' }}>{p.title}</h3><p style={{ margin: 0, fontSize: 15, lineHeight: 1.65, color: 'var(--muted)' }}>{p.body}</p></div>)}
           </Reveal>
         </div>
       </section>

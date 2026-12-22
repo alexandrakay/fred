@@ -40,7 +40,7 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const fonts = [script, serif, sans, mono, condensed, news, bodoni, allura, inst].map(f => f.variable).join(' ');
   return (
-    <html lang="en" className={fonts} data-accent="blush">
+    <html lang="en" className={fonts} data-accent="champagne">
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
         <MockNote />

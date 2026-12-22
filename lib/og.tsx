@@ -3,7 +3,7 @@ import { ImageResponse } from 'next/og';
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = 'image/png';
 
-const cream = '#f5f1e8', forest = '#17402a', muted = '#3a4a40', blush = '#f2c0ca';
+const ground = '#f3f3f4', head = '#141215', garnet = '#3c040f', garnetLift = '#6d1024', muted = '#4b484e', champagne = '#b9ab92';
 
 // Satori needs TTF/OTF; Google Fonts serves TTF to clients that don't advertise woff2 support
 async function googleFont(family: string, weight = 400) {
@@ -26,28 +26,28 @@ async function fonts() {
   }
 }
 
-// Shared social card: logo top-left, headline with the script phrase on a blush underline, service area at the bottom
+// Shared social card: logo top-left, headline with the script phrase on a champagne rule, service area at the bottom
 export async function ogCard({ title, script, kicker }: { title: string; script: string; kicker: string }) {
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', background: cream, fontFamily: 'Sans' }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: ground, fontFamily: 'Sans' }}>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '64px 72px' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', color: forest }}>
+          <div style={{ display: 'flex', flexDirection: 'column', color: head }}>
             <span style={{ fontFamily: 'Script', fontSize: 56, lineHeight: 1 }}>Frederique</span>
             <span style={{ fontFamily: 'Serif', fontSize: 16, letterSpacing: 7, marginTop: 2 }}>BRUELL GOLF</span>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', color: forest }}>
+          <div style={{ display: 'flex', flexDirection: 'column', color: head }}>
             <span style={{ fontFamily: 'Serif', fontSize: 76, lineHeight: 1.02, letterSpacing: -1.5, maxWidth: 860 }}>{title}</span>
             <span style={{ display: 'flex', marginTop: 4 }}>
-              <span style={{ fontFamily: 'Script', fontSize: 96, lineHeight: 1.15, padding: '0 8px', backgroundImage: `linear-gradient(transparent 70%, ${blush} 70%, ${blush} 84%, transparent 84%)` }}>{script}</span>
+              <span style={{ fontFamily: 'Script', fontSize: 96, color: garnetLift, lineHeight: 1.15, padding: '0 8px', backgroundImage: `linear-gradient(transparent 82%, ${champagne} 82%, ${champagne} 84%, transparent 84%)` }}>{script}</span>
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 22, color: muted }}>
-            <span style={{ width: 10, height: 10, borderRadius: 10, background: blush }} />
+            <span style={{ width: 10, height: 10, background: garnetLift }} />
             {kicker}
           </div>
         </div>
-        <div style={{ width: 22, background: forest }} />
+        <div style={{ width: 22, background: garnet }} />
       </div>
     ),
     { ...ogSize, fonts: await fonts() },

@@ -5,7 +5,7 @@ import { stories } from '@/lib/content';
 
 export function StoryView({ story }: { story: (typeof stories)[number] }) {
   return (
-    <article style={{ display: 'flex', flexDirection: 'column', gap: 18, color: 'var(--forest)' }}>
+    <article style={{ display: 'flex', flexDirection: 'column', gap: 18, color: 'var(--head)' }}>
       <div className="ph" style={{ aspectRatio: '16/9' }}>Approved photo goes here</div>
       <span className="tag" style={{ alignSelf: 'flex-start' }}>{story.cat}</span>
       <h2 className="h2" style={{ fontSize: 'clamp(30px,3.4vw,46px)' }}>{story.title}</h2>

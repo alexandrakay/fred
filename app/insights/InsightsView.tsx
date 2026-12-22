@@ -17,7 +17,7 @@ export default function InsightsView() {
       </section>
       <section className="wrap split rev" style={{ marginTop: 72, gap: 40 }}>
         <Reveal><VideoButton title="Sequencing: let the body lead the club" style={{ display: 'block', width: '100%' }}><Placeholder dark play style={{ aspectRatio: '16/10' }} /></VideoButton></Reveal>
-        <Reveal delay={120} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: 'var(--forest)' }}>
+        <Reveal delay={120} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: 'var(--head)' }}>
           <span className="eyebrow" style={{ fontSize: 11, letterSpacing: '.3em' }}>Featured · Swing · Video · Sample</span>
           <h2 className="h2" style={{ fontSize: 'clamp(34px,3.4vw,50px)', lineHeight: 1.05 }}>Sequencing: let the body lead the club</h2>
           <p className="lead">A before-and-after look at how a better sequence changes contact, with the drill used in the lesson.</p>

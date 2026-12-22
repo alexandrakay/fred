@@ -2,16 +2,14 @@
 import { useEffect, useState } from 'react';
 
 const accents = [
-  { id: 'blush', name: 'Blush', c: '#f2c0ca' },
-  { id: 'butter', name: 'Butter', c: '#f6e3a1' },
-  { id: 'sky', name: 'Sky', c: '#c9dff0' },
-  { id: 'sage', name: 'Sage', c: '#d3e3c4' },
-  { id: 'peach', name: 'Peach', c: '#f6d0b8' },
+  { id: 'champagne', name: 'Cool champagne gold', c: '#d9cdb8' },
+  { id: 'white-gold', name: 'White gold', c: '#dcdce0' },
+  { id: 'teal', name: 'Teal', c: '#8fc4c6' },
 ];
 
 export default function AccentSwitch() {
-  const [cur, setCur] = useState('blush');
-  useEffect(() => { const s = localStorage.getItem('fb-accent'); if (s) setCur(s); }, []);
+  const [cur, setCur] = useState('champagne');
+  useEffect(() => { const s = localStorage.getItem('fb-accent'); if (accents.some(a => a.id === s)) setCur(s!); }, []);
   useEffect(() => { document.documentElement.dataset.accent = cur; localStorage.setItem('fb-accent', cur); }, [cur]);
   return (
     <div className="accent-switch" role="group" aria-label="Accent color">
