@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Pinyon_Script, Cormorant_Garamond, Hanken_Grotesk, Geist_Mono, Barlow_Condensed, Newsreader, Bodoni_Moda, Allura, Instrument_Sans } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import AccentSwitch from '@/components/AccentSwitch';
 import MockNote from '@/components/MockNote';
 import { SITE_URL, SITE_NAME } from '@/lib/seo';
 import './globals.css';
@@ -40,14 +39,13 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const fonts = [script, serif, sans, mono, condensed, news, bodoni, allura, inst].map(f => f.variable).join(' ');
   return (
-    <html lang="en" className={fonts} data-accent="champagne">
+    <html lang="en" className={fonts}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
         <MockNote />
         <Header />
         <main>{children}</main>
         <Footer />
-        <AccentSwitch />
       </body>
     </html>
   );

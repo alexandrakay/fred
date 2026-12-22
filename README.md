@@ -24,7 +24,7 @@ npm run dev
 | `/insights` | Golf insights |
 | `/book` | Book a lesson (form shows a confirmation, not wired to email yet) |
 
-The header has links to all three home versions. The floating **Accent** switch (bottom right) swaps the highlight color (cool champagne gold, white gold, teal) and remembers the choice.
+The header has links to all three home versions.
 
 ## Deploying
 
@@ -33,10 +33,10 @@ Pushes to `main` deploy on Vercel (framework preset: Next.js, no env vars needed
 ## Where things live
 
 - `lib/content.ts` — programs, clinics, stories, insights (edit copy here)
-- `app/globals.css` — colors, accent palettes, type and layout classes
+- `app/globals.css` — colors, type and layout classes
 - `lib/photos.ts` — photo files and alt text
 - `components/Figures.tsx` — swing diagrams and the annotated swing sequence
-- `components/` — Header, Footer, AccentSwitch, Reveal (scroll fade-in), RotatingWord, Placeholder
+- `components/` — Header, Footer, Reveal (scroll fade-in), RotatingWord, Placeholder
 
 ## Before launch
 

@@ -20,7 +20,7 @@ export default function HomeA() {
           <p className="lead" style={{ maxWidth: 400 }}>Individualized coaching from a former Division I captain and Ohio State Amateur Champion.</p>
           <div style={{ display: 'flex', gap: 24, alignItems: 'center' }}><Link href="/book" className="btn">Book a Lesson</Link><Link href="/coaching" className="link">Explore coaching →</Link></div>
         </Reveal>
-        <Reveal delay={120}><Photo name="videoReview" priority sizes="(max-width:900px) 100vw, 58vw" position="50% 32%" style={{ height: 'min(78vh,760px)' }} /></Reveal>
+        <Reveal delay={120}><Photo name="videoReview" hero sizes="(max-width:900px) 100vw, 58vw" position="50% 32%" style={{ height: 'min(78vh,760px)' }} /></Reveal>
       </section>
 
       <Reveal className="wrap stats" style={{ marginTop: 120 }}>

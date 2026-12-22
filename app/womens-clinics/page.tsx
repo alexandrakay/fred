@@ -23,7 +23,7 @@ export default function Clinics() {
           <p className="lead">Clinics for women of every age and skill level, from first swing to club championship. Improve your game, meet other women who play, and gain the confidence to say yes to golf wherever it comes up.</p>
           <a href="#upcoming" className="btn" style={{ alignSelf: 'flex-start' }}>See upcoming clinics</a>
         </Reveal>
-        <Reveal delay={120}><Photo name="armConnection" priority sizes="(max-width:900px) 100vw, 58vw" position="50% 30%" style={{ height: 'min(72vh,680px)' }} /></Reveal>
+        <Reveal delay={120}><Photo name="armConnection" hero sizes="(max-width:900px) 100vw, 58vw" position="50% 30%" style={{ height: 'min(72vh,680px)' }} /></Reveal>
       </section>
       <section className="wrap section label-col">
         <span className="eyebrow" style={{ paddingTop: 14 }}>What to expect</span>

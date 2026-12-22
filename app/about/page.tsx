@@ -24,7 +24,7 @@ export default function About() {
           <h1 className="h1">A competitor who coaches <span className="script hl hl-script">the person.</span></h1>
           <p className="lead">Frederique Bruell played Division I golf, won a state amateur title, and spent eight years competing professionally. Now she teaches golfers across Brevard and Seminole Counties, starting every lesson with how you move and what you want from the game.</p>
         </Reveal>
-        <Reveal delay={120}><Photo name="videoReview" priority sizes="(max-width:900px) 100vw, 58vw" position="50% 35%" style={{ height: 'min(76vh,720px)' }} /></Reveal>
+        <Reveal delay={120}><Photo name="videoReview" hero sizes="(max-width:900px) 100vw, 58vw" position="50% 35%" style={{ height: 'min(76vh,720px)' }} /></Reveal>
       </section>
 
       <section className="wrap section label-col">

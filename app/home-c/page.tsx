@@ -4,7 +4,7 @@ import Reveal from '@/components/Reveal';
 import RotatingWord from '@/components/RotatingWord';
 import Placeholder from '@/components/Placeholder';
 import Photo from '@/components/Photo';
-import { Method, SwingFrame, SwingSequence } from '@/components/Figures';
+import { Method, SwingSequence } from '@/components/Figures';
 import { credentials, programs, msQuote, manifesto, clinics, philosophy } from '@/lib/content';
 
 export const metadata = pageMeta({ title: 'Golf Lessons in Melbourne, FL', description: 'Design version 5c of the Frederique Bruell Golf home page.', path: '/', noindex: true });
@@ -17,7 +17,7 @@ export default function HomeC() {
   return (
     <div style={{ background: 'var(--ground)', fontFamily: 'var(--font-inst)', color: 'var(--head)' }}>
       <section className="c-hero sheet">
-        <SwingFrame index={0} priority sizes="(max-width:900px) 100vw, 56vw" />
+        <Photo name="videoReview" hero sizes="(max-width:900px) 100vw, 56vw" position="50% 30%" />
         <Reveal style={{ padding: 'clamp(40px,5vw,72px) var(--pad)', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 28 }}>
           <span style={{ ...bod, fontSize: 11, letterSpacing: '.36em' }}>MELBOURNE · FLORIDA</span>
           <h1 style={{ ...bod, margin: 0, fontSize: 'clamp(40px,4.4vw,64px)', lineHeight: 1.02 }}>Better golf starts with understanding <RotatingWord className="hl" style={{ ...all, fontSize: '1.35em', lineHeight: .8 }} /></h1>

@@ -25,7 +25,7 @@ export default function HomeB() {
         </div>
         <Reveal delay={120} className="b-panel">
           <div className="sheet" style={{ padding: 'clamp(16px,3vw,40px)', display: 'flex', alignItems: 'center' }}><SwingFigure style={{ maxHeight: 620 }} /></div>
-          <Photo name="filmingSwing" priority sizes="(max-width:900px) 100vw, 40vw" position="50% 40%" style={{ minHeight: 420 }} />
+          <Photo name="videoReview" hero sizes="(max-width:900px) 100vw, 40vw" position="50% 32%" style={{ minHeight: 420 }} />
         </Reveal>
       </section>
       <Row n="01 — RECORD"><Reveal style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', borderTop: '1px solid ' + line }}>{credentials.map(c => <div key={c.big} style={{ padding: '24px 20px 0 0', display: 'flex', flexDirection: 'column', gap: 8 }}><span style={c.italic ? { fontFamily: 'var(--font-news)', fontStyle: 'italic', fontSize: 54, lineHeight: .9 } : { ...cond, fontSize: 56, lineHeight: .9 }}>{c.big === 'Division I' ? 'D-I' : c.big === 'Sean Foley' ? 'Foley' : c.big === '8 years' ? '8 YRS' : c.big}</span><span style={{ fontSize: 14, color: dim }}>{c.small}</span></div>)}</Reveal></Row>
