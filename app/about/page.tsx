@@ -40,7 +40,7 @@ export default function About() {
       </section>
 
       <section className="wrap section label-col">
-        <span className="eyebrow" style={{ paddingTop: 14 }}>How she teaches</span>
+        <span className="eyebrow" style={{ paddingTop: 14 }}>How I teach</span>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 56 }}>
           <Reveal as="p" className="statement">Not every golfer feels a move the same way. I work out which cue fits <em>your</em> body, then build an efficient swing you can repeat for years.</Reveal>
           <Reveal delay={120} className="auto-grid">
