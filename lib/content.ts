@@ -59,7 +59,6 @@ export const insights = [
 ];
 
 export const msQuote = "With MS, I couldn't feel the moves other coaches described. I nearly quit. Frederique found another way in.";
-export const manifesto = "Great golf instruction isn't about making every golfer swing the same way. It's about understanding the golfer and helping them build a better game.";
 export const lessonTypes = ['Private Instruction', 'Beginner', 'Competitive Junior', 'Competitive Adult', "Women's Clinics", 'Group'];
 
 export const nav = [
@@ -70,9 +69,11 @@ export const nav = [
   { label: 'Insights', href: '/insights' },
 ];
 
-// From the teaching philosophy Frederique wrote; quote it as is
-export const philosophy = 'My teaching philosophy is centered on making the golf swing simple, efficient, and repeatable.';
-export const philosophyGoal = 'I help golfers develop predictable movement patterns they can quickly self-diagnose and self-correct.';
+// Frederique's teaching philosophy, word for word. Lead and body together are the full text
+export const philosophy = {
+  lead: 'My teaching philosophy is centered on making the golf swing simple, efficient, and repeatable.',
+  body: 'I tailor each improvement plan to the student’s physical strengths and limitations, goals, and realistic practice schedule. By minimizing unnecessary clubface rotation and improving low-point and face control, I help golfers develop predictable movement patterns they can quickly self-diagnose and self-correct. I preach quality over quantity—players should not need to hit thousands of range balls to maintain their level of play.',
+};
 
 // Captions explain the three things her philosophy names. Draft wording for Frederique to check
 export const method = [

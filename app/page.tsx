@@ -6,7 +6,7 @@ import Photo from '@/components/Photo';
 import Placeholder from '@/components/Placeholder';
 import { Method, SwingSequence } from '@/components/Figures';
 import VideoButton from '@/components/VideoButton';
-import { credentials, principles, programs, msQuote, philosophy, philosophyGoal } from '@/lib/content';
+import { credentials, principles, programs, msQuote, philosophy } from '@/lib/content';
 
 export const metadata = pageMeta({ title: 'Golf Lessons in Melbourne, FL', description: "Individualized golf lessons in Melbourne, FL from a former Division I captain. Private, junior, adult, and women's coaching in Brevard County.", path: '/' });
 
@@ -30,7 +30,7 @@ export default function HomeA() {
       <section className="wrap section label-col">
         <span className="eyebrow" style={{ paddingTop: 14 }}>The philosophy</span>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 64 }}>
-          <Reveal as="p" className="statement">Every golfer moves and learns differently. Lessons begin with understanding <em>you</em>, not a universal swing model.</Reveal>
+          <Reveal style={{ display: 'flex', flexDirection: 'column', gap: 28 }}><p className="statement">{philosophy.lead}</p><p className="lead" style={{ maxWidth: 640 }}>{philosophy.body}</p></Reveal>
           <Reveal delay={120} className="auto-grid">
             {principles.map(p => <div key={p.title}><h3 style={{ margin: '0 0 8px', fontSize: 17, fontWeight: 600, color: 'var(--head)' }}>{p.title}</h3><p style={{ margin: 0, fontSize: 15, lineHeight: 1.65, color: 'var(--muted)' }}>{p.body}</p></div>)}
           </Reveal>
@@ -38,7 +38,6 @@ export default function HomeA() {
       </section>
 
       <section className="wrap section" style={{ display: 'flex', flexDirection: 'column', gap: 48 }}>
-        <div className="split rev"><Reveal as="p" className="statement">“{philosophy}”</Reveal><Reveal delay={120} as="p" className="lead">“{philosophyGoal}”</Reveal></div>
         <Method titleStyle={{ fontFamily: 'var(--font-serif)', fontWeight: 500, fontSize: 30, lineHeight: 1.05 }} />
         <SwingSequence />
       </section>

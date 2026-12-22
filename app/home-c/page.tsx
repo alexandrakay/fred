@@ -5,7 +5,7 @@ import RotatingWord from '@/components/RotatingWord';
 import Placeholder from '@/components/Placeholder';
 import Photo from '@/components/Photo';
 import { Method, SwingSequence } from '@/components/Figures';
-import { credentials, programs, msQuote, manifesto, clinics, philosophy } from '@/lib/content';
+import { credentials, programs, msQuote, clinics, philosophy } from '@/lib/content';
 
 export const metadata = pageMeta({ title: 'Golf Lessons in Melbourne, FL', description: 'Design version 5c of the Frederique Bruell Golf home page.', path: '/', noindex: true });
 
@@ -29,12 +29,12 @@ export default function HomeC() {
       </Reveal>
       <section style={{ margin: '160px auto 0', maxWidth: 980, padding: '0 var(--pad)', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 48 }}>
         <span style={{ ...all, fontSize: 56, lineHeight: .8 }} className="accent-ink">the philosophy</span>
-        <Reveal as="p" style={{ ...bod, margin: 0, fontSize: 'clamp(32px,3.6vw,54px)', lineHeight: 1.15 }}>{manifesto}</Reveal>
+        <Reveal as="p" style={{ ...bod, margin: 0, fontSize: 'clamp(32px,3.6vw,54px)', lineHeight: 1.15 }}>{philosophy.lead}</Reveal>
+        <Reveal as="p" style={{ margin: 0, fontSize: 17, lineHeight: 1.7, color: muted, maxWidth: 680 }}>{philosophy.body}</Reveal>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>{['Individualized', 'Repeatable', 'Sustainable', 'Confidence-building'].map(t => <span key={t} style={{ border: '1px solid var(--rule)', borderRadius: 2, padding: '9px 18px', fontSize: 14 }}>{t}</span>)}</div>
       </section>
       <section style={{ margin: '140px var(--pad) 0', display: 'flex', flexDirection: 'column', gap: 40 }}>
         <SwingSequence />
-        <Reveal as="p" style={{ ...bod, margin: '56px 0 0', fontSize: 'clamp(26px,2.6vw,40px)', lineHeight: 1.2, maxWidth: 900 }}>“{philosophy}”</Reveal>
         <Method titleStyle={{ ...bod, fontSize: 28, lineHeight: 1.1 }} />
       </section>
       <section style={{ marginTop: 160, display: 'flex', flexDirection: 'column', gap: 28 }}>
