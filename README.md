@@ -14,21 +14,17 @@ npm run dev
 
 | Route | Page |
 | --- | --- |
-| `/` | Home, version 5a (Quiet Editorial) |
-| `/home-b` | Home, version 5b (Night Course) |
-| `/home-c` | Home, version 5c (Clubhouse Light) |
-| `/about` | About Frederique |
-| `/coaching` | Coaching & programs |
-| `/womens-clinics` | Women's golf & clinics |
-| `/students` | Student success |
-| `/insights` | Golf insights |
-| `/book` | Book a lesson (form shows a confirmation, not wired to email yet) |
+| `/` | Home (launch) |
+| `/about` | About Frederique (launch) |
+| `/contact` | Contact and lesson inquiries (launch) |
+| `/home-a`, `/home-b`, `/home-c` | The three full home page designs |
+| `/coaching`, `/womens-clinics`, `/students`, `/insights` | Pages for later |
 
-The header has links to all three home versions.
+Everything outside the launch pages is in the header's "Future pages" menu and hidden from search engines. Set `SHOW_FUTURE_PAGES` to `false` in `lib/content.ts` to remove the menu on launch day.
 
 ## Deploying
 
-Pushes to `main` deploy on Vercel (framework preset: Next.js, no env vars needed).
+Pushes to `main` deploy on Vercel (framework preset: Next.js).
 
 ## Where things live
 
@@ -42,4 +38,4 @@ Pushes to `main` deploy on Vercel (framework preset: Next.js, no env vars needed
 
 - Replace the remaining `Placeholder` blocks with real photos/video
 - Confirm credentials, quotes, and clinic details with Frederique (drafts are labelled)
-- Connect the booking form (e.g. Formspree, Resend, or her scheduler) and add spam protection
+- Set `NEXT_PUBLIC_FORM_ENDPOINT` to a form service address (e.g. Formspree) so the contact form sends. Until then it tells visitors nothing was sent

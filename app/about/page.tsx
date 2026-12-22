@@ -12,7 +12,7 @@ const career = [
   { when: '2008', what: 'Won the Women\'s Ohio State Amateur Championship.' },
   { when: '8 years', what: 'Competed as a professional golfer.' },
   { when: 'Coaching', what: 'Private and group instruction for juniors, adults, competitors, and women at every level.' },
-  { when: 'Today', what: 'Continued training and development with Sean Foley. Relationship details to confirm.' },
+  { when: 'Today', what: 'Continued training and development with Sean Foley.' },
 ];
 
 export default function About() {
@@ -24,7 +24,7 @@ export default function About() {
           <h1 className="h1">A competitor who coaches <span className="script hl hl-script">the person.</span></h1>
           <p className="lead">Frederique Bruell played Division I golf, won a state amateur title, and spent eight years competing professionally. Now she teaches golfers across Brevard and Seminole Counties, starting every lesson with how you move and what you want from the game.</p>
         </Reveal>
-        <Reveal delay={120}><Photo name="videoReview" hero sizes="(max-width:900px) 100vw, 58vw" position="50% 35%" style={{ height: 'min(76vh,720px)' }} /></Reveal>
+        <Reveal delay={120}><Photo name="armConnection" hero sizes="(max-width:900px) 100vw, 58vw" position="50% 35%" style={{ height: 'min(76vh,720px)' }} /></Reveal>
       </section>
 
       <section className="wrap section label-col">
@@ -52,7 +52,7 @@ export default function About() {
       <section className="section" style={{ margin: '160px var(--pad) 0' }}>
         <div className="cta-band">
           <h2 className="serif" style={{ margin: 0, fontWeight: 500, fontSize: 'clamp(44px,5vw,76px)', lineHeight: 1 }}>Start with a <span className="script" style={{ color: 'var(--accent-soft)', fontSize: '1.2em' }}>conversation.</span></h2>
-          <div style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}><Link href="/book" className="btn light">Book a Lesson</Link><Link href="/coaching" style={{ fontWeight: 600 }}>See coaching programs</Link></div>
+          <div style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}><Link href="/contact" className="btn light">Book a Lesson</Link><Link href="/#coaching" style={{ fontWeight: 600 }}>See coaching programs</Link></div>
         </div>
       </section>
     </>

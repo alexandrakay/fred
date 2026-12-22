@@ -8,7 +8,6 @@ export default function Footer() {
         <Link href="/" className="logo"><span className="script">Frederique</span><small>BRUELL GOLF</small></Link>
         <nav aria-label="Footer" className="footer-nav">
           {nav.map(n => <Link key={n.href} href={n.href}>{n.label}</Link>)}
-          <Link href="/book">Book a Lesson</Link>
         </nav>
       </div>
       <div className="footer-bottom">

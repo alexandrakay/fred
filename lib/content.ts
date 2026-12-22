@@ -61,12 +61,28 @@ export const insights = [
 export const msQuote = "With MS, I couldn't feel the moves other coaches described. I nearly quit. Frederique found another way in.";
 export const lessonTypes = ['Private Instruction', 'Beginner', 'Competitive Junior', 'Competitive Adult', "Women's Clinics", 'Group'];
 
+// The launch site
 export const nav = [
+  { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
-  { label: 'Coaching', href: '/coaching' },
-  { label: "Women's Clinics", href: '/womens-clinics' },
-  { label: 'Students', href: '/students' },
-  { label: 'Insights', href: '/insights' },
+  { label: 'Contact', href: '/contact' },
+];
+
+// Everything else stays reachable from one menu so Frederique can look around.
+// Set to false on launch day: the menu disappears, the pages stay in the project.
+export const SHOW_FUTURE_PAGES = true;
+export const futurePages = [
+  { heading: 'Home page designs', links: [
+    { label: 'Design A', note: 'Light and classic', href: '/home-a' },
+    { label: 'Design B', note: 'Dark and bold', href: '/home-b' },
+    { label: 'Design C', note: 'Garnet and elegant', href: '/home-c' },
+  ] },
+  { heading: 'Pages to add later', links: [
+    { label: 'Coaching', note: 'Every program in detail', href: '/coaching' },
+    { label: "Women's Clinics", note: 'Clinic dates and sign-up', href: '/womens-clinics' },
+    { label: 'Students', note: 'Success stories', href: '/students' },
+    { label: 'Insights', note: 'Drills and videos', href: '/insights' },
+  ] },
 ];
 
 // Frederique's teaching philosophy, word for word. Lead and body together are the full text

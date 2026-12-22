@@ -7,7 +7,7 @@ import Photo from '@/components/Photo';
 import { Method, SwingSequence } from '@/components/Figures';
 import { credentials, programs, msQuote, clinics, philosophy } from '@/lib/content';
 
-export const metadata = pageMeta({ title: 'Golf Lessons in Melbourne, FL', description: 'Design version 5c of the Frederique Bruell Golf home page.', path: '/', noindex: true });
+export const metadata = pageMeta({ title: 'Home design C', description: 'Home page design C for Frederique Bruell Golf.', path: '/home-c', noindex: true });
 
 const bod: React.CSSProperties = { fontFamily: 'var(--font-bodoni)', fontWeight: 400 };
 const all: React.CSSProperties = { fontFamily: 'var(--font-allura)', fontWeight: 400 };
@@ -21,7 +21,7 @@ export default function HomeC() {
         <Reveal style={{ padding: 'clamp(40px,5vw,72px) var(--pad)', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 28 }}>
           <span style={{ ...bod, fontSize: 11, letterSpacing: '.36em' }}>MELBOURNE · FLORIDA</span>
           <h1 style={{ ...bod, margin: 0, fontSize: 'clamp(40px,4.4vw,64px)', lineHeight: 1.02 }}>Better golf starts with understanding <RotatingWord className="hl" style={{ ...all, fontSize: '1.35em', lineHeight: .8 }} /></h1>
-          <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}><Link href="/book" className="btn light">Book a Lesson</Link><Link href="/coaching" className="link" style={{ color: 'inherit' }}>Explore coaching →</Link></div>
+          <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}><Link href="/contact" className="btn light">Book a Lesson</Link><Link href="/coaching" className="link" style={{ color: 'inherit' }}>Explore coaching →</Link></div>
         </Reveal>
       </section>
       <Reveal className="c-stats">
@@ -58,7 +58,7 @@ export default function HomeC() {
       <section style={{ margin: '180px var(--pad) 0', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 28 }}>
         <span style={{ ...bod, fontSize: 12, letterSpacing: '.42em' }}>WELCOME TO</span>
         <h2 className="script-ink" style={{ ...all, margin: 0, fontSize: 'clamp(90px,11vw,180px)', lineHeight: .75 }}>your better game</h2>
-        <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}><Link href="/book" className="btn">Book a Lesson</Link><Link href="/book" className="link">Ask a question <span className="accent-ink">→</span></Link></div>
+        <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}><Link href="/contact" className="btn">Book a Lesson</Link><Link href="/contact" className="link">Ask a question <span className="accent-ink">→</span></Link></div>
       </section>
     </div>
   );

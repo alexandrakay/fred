@@ -5,7 +5,7 @@ import PageHero from '@/components/PageHero';
 import Photo from '@/components/Photo';
 import { programs } from '@/lib/content';
 
-export const metadata = pageMeta({ title: 'Golf Coaching & Instruction', description: "Private lessons, beginner development, competitive junior and adult coaching, women's golf, and group instruction in Brevard County, FL.", path: '/coaching' });
+export const metadata = pageMeta({ title: 'Golf Coaching & Instruction', description: "Private lessons, beginner development, competitive junior and adult coaching, women's golf, and group instruction in Brevard County, FL.", path: '/coaching', noindex: true });
 
 const steps = [
   { t: 'Conversation', b: 'Your experience, goals, and anything about how your body moves that Frederique should know.' },
@@ -36,7 +36,7 @@ export default function Coaching() {
                 <div><div className="eyebrow" style={{ fontSize: 11, letterSpacing: '.3em', marginBottom: 6 }}>Who it's for</div><div style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--muted)' }}>{p.who}</div></div>
                 <div><div className="eyebrow" style={{ fontSize: 11, letterSpacing: '.3em', marginBottom: 6 }}>You'll work on</div><div style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--muted)' }}>{p.work}</div></div>
               </div>
-              <div style={{ display: 'flex', gap: 22, alignItems: 'center', flexWrap: 'wrap' }}><Link href={'/book?type=' + encodeURIComponent(p.name)} className="btn" style={{ fontSize: 14, padding: '15px 24px' }}>Inquire about {p.name}</Link><span style={{ fontSize: 13, color: 'var(--muted)' }}>Melbourne area · location confirmed when booking</span></div>
+              <div style={{ display: 'flex', gap: 22, alignItems: 'center', flexWrap: 'wrap' }}><Link href={'/contact?type=' + encodeURIComponent(p.name)} className="btn" style={{ fontSize: 14, padding: '15px 24px' }}>Inquire about {p.name}</Link><span style={{ fontSize: 13, color: 'var(--muted)' }}>Melbourne area · location confirmed when booking</span></div>
             </div>
           </Reveal>
         ))}

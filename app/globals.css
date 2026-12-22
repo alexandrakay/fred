@@ -118,11 +118,20 @@ input,textarea,select,button{font:inherit}
 .logo small{font-family:var(--font-serif),serif;font-weight:600;font-size:11px;letter-spacing:.42em}
 .nav{display:flex;gap:28px;font-size:14px;font-weight:500;align-items:center}
 .nav a.active{background:linear-gradient(var(--accent-ink),var(--accent-ink)) 0 100%/100% 2px no-repeat;padding-bottom:4px}
-.home-chips{display:flex;gap:4px;margin-left:6px}
-.home-chips a{font-family:var(--font-mono),monospace;font-size:10px;padding:4px 7px;border-radius:2px;border:1px solid var(--rule)}
-.home-chips a.active{background:var(--brand);color:var(--on-brand);border-color:var(--accent-dot)}
 .book-link{justify-self:end;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--head)}
 .dot{width:8px;height:8px;background:var(--accent-ink)}
+.future{position:relative}
+.future>button{border:none;background:none;padding:0 0 4px;color:inherit;font-weight:500;cursor:pointer}
+.future>button.active{background:linear-gradient(var(--accent-ink),var(--accent-ink)) 0 100%/100% 2px no-repeat}
+.future-menu{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,230px);gap:32px;padding:28px;background:var(--paper);border:1px solid var(--rule);box-shadow:0 18px 50px rgba(12,11,13,.18)}
+.future-menu[hidden]{display:none}
+.future-group{display:flex;flex-direction:column}
+.future-group h2{margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid var(--rule);font-size:13px;font-weight:600;color:var(--accent-ink)}
+.future-group a{padding:9px 0;font-size:15px;font-weight:600;color:var(--head)}
+.future-group a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.future-group small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--muted)}
+.mobile-future{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.mobile-future p{grid-column:1/-1;margin:0;font-family:var(--font-serif),serif;font-weight:500;font-size:28px;color:var(--head)}
 @media (max-width:1000px){.nav{display:none}.header{grid-template-columns:1fr 1fr}}
 .header-end{justify-self:end;display:flex;align-items:center;gap:18px}
 .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--rule);border-radius:2px;background:transparent;cursor:pointer;align-items:center;justify-content:center;}
@@ -130,15 +139,12 @@ input,textarea,select,button{font:inherit}
 .menu-btn .bars i{display:block;height:1.5px;background:var(--head);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .menu-btn[aria-expanded="true"] .bars i:first-child{transform:translateY(3.75px) rotate(45deg)}
 .menu-btn[aria-expanded="true"] .bars i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
-.mobile-menu{position:fixed;inset:0;z-index:19;background:var(--ground);padding:120px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.mobile-menu{position:fixed;inset:0;z-index:19;background:var(--ground);padding:120px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.7,0,.2,1);visibility:hidden}
 .mobile-menu[data-open="true"]{clip-path:inset(0);visibility:visible}
 .mobile-menu nav{display:flex;flex-direction:column;gap:6px}
 .mobile-menu nav a{font-family:var(--font-serif),serif;font-weight:500;font-size:clamp(38px,9vw,56px);line-height:1.15;color:var(--head);opacity:0;transform:translateY(16px);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1);align-self:flex-start}
 .mobile-menu[data-open="true"] nav a{opacity:1;transform:none}
 .mobile-menu nav a.active{background:linear-gradient(var(--accent-ink),var(--accent-ink)) 0 96%/100% 2px no-repeat}
-.mobile-homes{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
-.mobile-homes a{font-family:var(--font-mono),monospace;font-size:11px;padding:5px 9px;border-radius:2px;border:1px solid var(--rule);color:var(--head)}
-.mobile-homes a.active{background:var(--brand);color:var(--on-brand)}
 @media (max-width:1000px){.menu-btn{display:inline-flex}}
 @media (max-width:560px){.book-link{display:none}}
 

@@ -4,7 +4,7 @@ import Reveal from '@/components/Reveal';
 import Photo from '@/components/Photo';
 import ClinicList from './ClinicList';
 
-export const metadata = pageMeta({ title: "Women's Golf Clinics", description: "Women's golf clinics in Melbourne, FL for every skill level. Improve your game, meet other women who play, and build confidence.", path: '/womens-clinics' });
+export const metadata = pageMeta({ title: "Women's Golf Clinics", description: "Women's golf clinics in Melbourne, FL for every skill level. Improve your game, meet other women who play, and build confidence.", path: '/womens-clinics', noindex: true });
 
 const expect = [
   { t: 'Every skill level', b: 'Beginners and experienced players welcome in every clinic.' },
@@ -38,7 +38,7 @@ export default function Clinics() {
       </section>
       <section style={{ margin: '140px var(--pad) 0', background: 'var(--brand)', color: 'var(--on-brand)', padding: '72px 56px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 32, flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 560 }}><h2 className="serif" style={{ margin: 0, fontWeight: 500, fontSize: 'clamp(36px,3.6vw,54px)', lineHeight: 1.05 }}>Planning a group or company outing?</h2><p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, opacity: .85 }}>Private clinics can be arranged for friends, teams, and workplaces.</p></div>
-        <Link href={'/book?type=' + encodeURIComponent("Women's Clinics")} className="btn accent">Ask about a private clinic</Link>
+        <Link href={'/contact?type=' + encodeURIComponent("Women's Clinics")} className="btn accent">Ask about a private clinic</Link>
       </section>
     </>
   );

@@ -18,7 +18,7 @@ export default function ClinicList() {
             <div style={{ display: 'flex', flexDirection: 'column' }}><span className="serif" style={{ fontWeight: 500, fontSize: 48, lineHeight: .9 }}>{e.d}</span><span className="eyebrow" style={{ fontSize: 11, letterSpacing: '.3em' }}>{e.m}</span></div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}><span className="serif" style={{ fontWeight: 500, fontSize: 30, lineHeight: 1.05 }}>{e.title}</span><span style={{ fontSize: 14, color: 'var(--muted)' }}>{e.time} · Location TBC</span></div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}><span className="tag" style={{ padding: '5px 12px' }}>{e.level}</span><span style={{ border: '1px solid var(--rule)', borderRadius: 2, padding: '5px 12px', fontSize: 12 }}>{e.spots}</span></div>
-            <Link href={'/book?type=' + encodeURIComponent("Women's Clinics")} style={{ border: '1px solid var(--head)', padding: '12px 20px', borderRadius: 2, fontWeight: 600, fontSize: 14 }}>Register</Link>
+            <Link href={'/contact?type=' + encodeURIComponent("Women's Clinics")} style={{ border: '1px solid var(--head)', padding: '12px 20px', borderRadius: 2, fontWeight: 600, fontSize: 14 }}>Register</Link>
           </div>
         ))}
       </div>

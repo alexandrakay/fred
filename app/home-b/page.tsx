@@ -7,7 +7,7 @@ import Photo from '@/components/Photo';
 import { Method, SwingFigure } from '@/components/Figures';
 import { credentials, principles, programs, msQuote, philosophy } from '@/lib/content';
 
-export const metadata = pageMeta({ title: 'Golf Lessons in Melbourne, FL', description: 'Design version 5b of the Frederique Bruell Golf home page.', path: '/', noindex: true });
+export const metadata = pageMeta({ title: 'Home design B', description: 'Home page design B for Frederique Bruell Golf.', path: '/home-b', noindex: true });
 
 const light = 'var(--white)', bg = 'var(--black)', dim = 'var(--muted)', line = 'var(--rule)';
 const cond: React.CSSProperties = { fontFamily: 'var(--font-condensed)', fontWeight: 700, textTransform: 'uppercase' };
@@ -21,7 +21,7 @@ export default function HomeB() {
       <section style={{ padding: '96px var(--pad) 0', display: 'flex', flexDirection: 'column', gap: 56 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 48, alignItems: 'flex-end' }}>
           <Reveal as="h1" style={{ ...cond, margin: 0, fontSize: 'clamp(46px,max(9.6vw,min(14.4vw,80px)),164px)', lineHeight: .86, flex: '1 1 640px' }}>Better golf starts with understanding <RotatingWord style={{ ...news, letterSpacing: '-.02em' }} /></Reveal>
-          <Reveal delay={120} style={{ flex: '0 1 320px', display: 'flex', flexDirection: 'column', gap: 22, paddingBottom: 14 }}><p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: dim }}>Golf instruction in Melbourne, Florida for juniors, adults, competitors, and women at every level.</p><Link href="/book" className="btn light" style={{ alignSelf: 'flex-start' }}>Book a Lesson</Link></Reveal>
+          <Reveal delay={120} style={{ flex: '0 1 320px', display: 'flex', flexDirection: 'column', gap: 22, paddingBottom: 14 }}><p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: dim }}>Golf instruction in Melbourne, Florida for juniors, adults, competitors, and women at every level.</p><Link href="/contact" className="btn light" style={{ alignSelf: 'flex-start' }}>Book a Lesson</Link></Reveal>
         </div>
         <Reveal delay={120} className="b-panel">
           <div className="sheet" style={{ padding: 'clamp(16px,3vw,40px)', display: 'flex', alignItems: 'center' }}><SwingFigure style={{ maxHeight: 620 }} /></div>
@@ -36,7 +36,7 @@ export default function HomeB() {
       <Row n="06 — WOMEN'S CLINICS"><Reveal style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,320px),1fr))', gap: 40, alignItems: 'center' }}><div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}><h2 style={{ ...cond, margin: 0, fontSize: 'clamp(56px,5.6vw,92px)', lineHeight: .86 }}>Better golf. <span style={news}>Good company.</span></h2><p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: dim, maxWidth: 420 }}>Clinics for every level. Improve your game, make friends, and feel ready for the next corporate outing.</p><Link href="/womens-clinics" style={{ alignSelf: 'flex-start', border: '1px solid var(--accent-soft)', color: 'var(--accent-soft)', padding: '14px 24px', borderRadius: 2, fontWeight: 600 }}>Upcoming clinics</Link></div><Photo name="armConnection" sizes="(max-width:900px) 100vw, 40vw" position="50% 32%" style={{ aspectRatio: '4/3' }} /></Reveal></Row>
       <section className="sheet" style={{ margin: '160px 0 -100px', padding: '96px var(--pad)', display: 'flex', justifyContent: 'space-between', alignItems: 'end', gap: 40, flexWrap: 'wrap' }}>
         <h2 style={{ ...cond, margin: 0, fontSize: 'clamp(72px,8vw,136px)', lineHeight: .85 }}>Let's <span style={news}>play.</span></h2>
-        <div style={{ display: 'flex', gap: 12 }}><Link href="/book" className="btn light">Book a Lesson</Link><Link href="/book" style={{ border: '1px solid var(--rule)', padding: '17px 30px', borderRadius: 2, fontWeight: 600 }}>Ask a Question</Link></div>
+        <div style={{ display: 'flex', gap: 12 }}><Link href="/contact" className="btn light">Book a Lesson</Link><Link href="/contact" style={{ border: '1px solid var(--rule)', padding: '17px 30px', borderRadius: 2, fontWeight: 600 }}>Ask a Question</Link></div>
       </section>
     </div>
   );
