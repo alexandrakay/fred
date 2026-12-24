@@ -42,8 +42,8 @@ export default function ContactForm() {
       ) : (
         <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <span className="eyebrow" style={{ fontSize: 11, letterSpacing: '.3em' }}>What are you interested in?</span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>{lessonTypes.map((t, i) => <button type="button" key={t} onClick={() => setLt(i)} style={{ cursor: 'pointer', padding: '10px 18px', borderRadius: 2, fontSize: 14, fontWeight: 500, border: '1px solid var(--head)', background: i === lt ? 'var(--brand)' : 'transparent', color: i === lt ? 'var(--on-brand)' : 'var(--head)' }}>{t}</button>)}</div>
+            <span style={{ fontSize: 17, fontWeight: 600, color: 'var(--head)' }}>What are you interested in?</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>{lessonTypes.map((t, i) => <button type="button" key={t} onClick={() => setLt(i)} style={{ cursor: 'pointer', padding: '10px 18px', borderRadius: 2, fontSize: 14, fontWeight: 500, border: '1px solid ' + (i === lt ? 'var(--btn)' : 'var(--rule)'), background: i === lt ? 'var(--btn)' : 'transparent', color: i === lt ? 'var(--on-btn)' : 'var(--head)' }}>{t}</button>)}</div>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(240px,1fr))', gap: '28px 32px' }}>
             <label className="field">Name<input required name="name" placeholder="Your name" /></label>

@@ -44,7 +44,7 @@ export default function Header() {
           )}
         </nav>
         <div className="header-end">
-          <Link href="/contact" className="book-link"><span className="dot" />Book a Lesson</Link>
+          <Link href="/contact" className="book-link">Book a Lesson</Link>
           <button className="menu-btn" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(o => !o)}>
             <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
             <span className="bars" aria-hidden="true"><i /><i /></span>

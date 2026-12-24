@@ -43,13 +43,13 @@ export const principles = [
 // The name of the event choice, shared by the home page, its links and the contact form
 export const EVENTS = 'Group / Corporate Events';
 
-// `tone` is the jewel color behind each program's name; `type` is the matching choice on the contact form
-export const programs: { id: string; photo: PhotoName; position?: string; tone: string; name: string; type: string; italic?: boolean; blurb: string; who: string }[] = [
-  { id: 'private', photo: 'armConnection', position: '50% 28%', tone: 'var(--ruby)', name: 'Private Instruction', type: 'Private Instruction', blurb: 'One-on-one, built around your goals', who: 'Golfers of any age or level who want one-on-one attention.' },
-  { id: 'beginner', photo: 'gripHelp', position: '50% 25%', tone: 'var(--sapphire)', name: 'Beginner Development', type: 'Beginner Development', blurb: 'Strong foundations, no intimidation', who: 'Children, teens, and adults new to golf.' },
-  { id: 'juniors', photo: 'extensionDrill', position: '50% 20%', tone: 'var(--amethyst)', name: 'Juniors', type: 'Juniors', blurb: 'From first swings to school teams', who: 'Young golfers, from first swings to school teams.' },
-  { id: 'women', photo: 'armDrill', position: '30% 30%', tone: 'var(--teal)', name: "Women's Golf", type: "Women's Clinics", italic: true, blurb: 'Clinics for every skill level', who: 'Women of every age and skill level.' },
-  { id: 'group', photo: 'setupHelp', position: '50% 40%', tone: 'var(--emerald)', name: 'Group Instruction', type: EVENTS, blurb: 'Friends, families, teams, and corporate', who: 'Friends, families, teams, and corporate.' },
+// `type` is the matching choice on the contact form
+export const programs: { id: string; photo: PhotoName; position?: string; name: string; type: string; italic?: boolean; blurb: string; who: string }[] = [
+  { id: 'private', photo: 'armConnection', position: '50% 28%', name: 'Private Instruction', type: 'Private Instruction', blurb: 'One-on-one, built around your goals', who: 'Golfers of any age or level who want one-on-one attention.' },
+  { id: 'beginner', photo: 'gripHelp', position: '50% 25%', name: 'Beginner Development', type: 'Beginner Development', blurb: 'Strong foundations, no intimidation', who: 'Children, teens, and adults new to golf.' },
+  { id: 'juniors', photo: 'extensionDrill', position: '50% 20%', name: 'Juniors', type: 'Juniors', blurb: 'From first swings to school teams', who: 'Young golfers, from first swings to school teams.' },
+  { id: 'women', photo: 'armDrill', position: '30% 30%', name: "Women's Golf", type: "Women's Clinics", italic: true, blurb: 'Clinics for every skill level', who: 'Women of every age and skill level.' },
+  { id: 'group', photo: 'setupHelp', position: '50% 40%', name: 'Group Instruction', type: EVENTS, blurb: 'Friends, families, teams, and corporate', who: 'Friends, families, teams, and corporate.' },
 ];
 
 // SAMPLE events — replace with Frederique's schedule
