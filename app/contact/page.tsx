@@ -21,7 +21,10 @@ export default function Book() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 15, color: 'var(--muted)' }}><span style={{ fontWeight: 600, color: 'var(--head)' }}>Where she teaches</span><span>Back Nine and Rockledge Country Club</span></div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 15, color: 'var(--muted)' }}><span style={{ fontWeight: 600, color: 'var(--head)' }}>Prices and packages</span><span>Ask in your message and Frederique will send the details.</span></div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 15, color: 'var(--muted)' }}><span style={{ fontWeight: 600, color: 'var(--head)' }}>Instagram</span><a href="https://www.instagram.com/frederiquebruell" target="_blank" rel="noreferrer" style={{ textDecoration: 'underline', textUnderlineOffset: 4 }}>@frederiquebruell</a></div>
-        <Photo name="armConnection" sizes="(max-width:900px) 1px, 45vw" position="50% 22%" className="contact-photo" style={{ height: 300, border: '1px solid var(--accent-dot)' }} />
+      </div>
+      <div className="contact-photos">
+        <Photo name="armConnection" sizes="(max-width:900px) 1px, 45vw" position="50% 22%" />
+        <Photo name="filmingSwing" sizes="(max-width:900px) 1px, 45vw" position="50% 38%" />
       </div>
     </div>
   );
