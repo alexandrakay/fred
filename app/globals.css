@@ -1,6 +1,6 @@
 :root{
-  /* Dark mode is Frederique's pick: black, a bright garnet and cool champagne trim (never yellow) */
-  --garnet:#3c040f;--garnet-lift:#6d1024;--garnet-bright:#65091f;
+  /* Dark mode is Frederique's pick: black, the deep garnet from her color chart and cool champagne trim (never yellow) */
+  --garnet:#3c040f;--garnet-lift:#6d1024;--garnet-bright:#36000f;
   --black:#0e0d10;--white:#f7f7f8;--accent-soft:#d9cdb8;--accent-dot:#b9ab92;
   --ground:var(--black);--paper:#17151a;--sand:#201d24;--r:22px;--btn-r:99px;--head:var(--white);--ink:var(--white);--muted:#b4b0b8;--line:rgba(247,247,248,.18);--rule:rgba(217,205,184,.5);
   --brand:var(--garnet-bright);--btn:var(--accent-soft);--on-btn:var(--black);--on-brand:var(--white);--script-ink:var(--accent-soft);--accent-ink:var(--accent-soft);
@@ -101,7 +101,7 @@ body:not(:has(.design-light)) .photo img{filter:saturate(.82) contrast(1.05) bri
 .cinema>.photo{position:absolute;inset:0 0 0 34%;z-index:-2;background:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
 body .cinema>.photo img{filter:saturate(.62) contrast(1.08) brightness(.74)!important}
 /* Garnet light from the lower left, and a fade into the page */
-.cinema::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--ground),transparent 34%),linear-gradient(180deg,rgba(14,13,16,.66),transparent 20%),radial-gradient(60% 75% at 4% 88%,rgba(125,14,46,.5),transparent 70%)}
+.cinema::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--ground),transparent 34%),linear-gradient(180deg,rgba(14,13,16,.66),transparent 20%),radial-gradient(60% 75% at 4% 88%,rgba(84,2,26,.62),transparent 70%)}
 .cinema .copy{flex:1;display:flex;align-items:center;padding-block:130px 40px}
 .edge{position:relative;padding-left:clamp(20px,2.4vw,36px)}
 .edge::before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:1px;background:linear-gradient(180deg,transparent,var(--accent-soft) 18%,var(--accent-soft) 70%,transparent)}
@@ -112,7 +112,7 @@ body .cinema>.photo img{filter:saturate(.62) contrast(1.08) brightness(.74)!impo
 .proof dd{margin:4px 0 0;font-size:15px;color:var(--muted)}
 
 /* Rim light: a champagne edge that fades around the panel */
-.rim{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:clamp(28px,4.4vw,72px);border:1px solid transparent;border-radius:var(--r);background:radial-gradient(90% 90% at 0 100%,rgba(125,14,46,.34),transparent 70%) padding-box,linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(145deg,var(--accent-soft),rgba(217,205,184,.16) 42%,rgba(217,205,184,.1) 62%,rgba(217,205,184,.7)) border-box}
+.rim{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:clamp(28px,4.4vw,72px);border:1px solid transparent;border-radius:var(--r);background:radial-gradient(90% 90% at 0 100%,rgba(64,1,20,.6),transparent 70%) padding-box,linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(145deg,var(--accent-soft),rgba(217,205,184,.16) 42%,rgba(217,205,184,.1) 62%,rgba(217,205,184,.7)) border-box}
 .rim .lead{max-width:36em}
 .rim .h2{font-size:clamp(32px,3.5vw,54px);line-height:1.1}
 .lit{margin:0}
@@ -139,18 +139,36 @@ body .cinema>.photo img{filter:saturate(.62) contrast(1.08) brightness(.74)!impo
 .tile h3{margin:0;font-family:var(--font-serif),serif;font-weight:500;font-size:clamp(28px,2.4vw,36px);line-height:1.05}
 .tile p{margin:8px 0 0;font-size:16px;line-height:1.45;color:rgba(247,247,248,.8)}
 .go{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(14,13,16,.5);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:background .3s,color .3s}
-.tile:hover{opacity:1;box-shadow:0 0 0 1px rgba(217,205,184,.6),0 24px 70px -18px rgba(150,20,58,.75)}
+.tile:hover{opacity:1;box-shadow:0 0 0 1px rgba(217,205,184,.6),0 24px 70px -18px rgba(100,3,28,.85)}
 .tile:hover img{transform:scale(1.05)}
 .tile:hover .go{background:var(--accent-soft);color:var(--black)}
 
 /* Garnet panel lit from one corner; its photo melts into the color */
-.ember{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:var(--r);overflow:hidden;background:radial-gradient(85% 130% at 0 0,#86142f,transparent 62%),var(--garnet-bright);color:var(--white)}
+.ember{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:var(--r);overflow:hidden;background:radial-gradient(85% 130% at 0 0,#520318,transparent 62%),var(--garnet-bright);color:var(--white)}
 .ember .copy{display:flex;flex-direction:column;justify-content:center;gap:20px;padding:clamp(32px,5vw,84px)}
 .ember .lead{color:rgba(255,255,255,.88);max-width:32em}
 .ember .actions{margin-top:12px}
 .ember .photo{min-height:clamp(420px,42vw,620px);background:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
-.ember.flip{background:radial-gradient(85% 130% at 100% 0,#86142f,transparent 62%),var(--garnet-bright)}
+.ember.flip{background:radial-gradient(85% 130% at 100% 0,#520318,transparent 62%),var(--garnet-bright)}
 .ember.flip .photo{-webkit-mask-image:linear-gradient(270deg,transparent,#000 38%);mask-image:linear-gradient(270deg,transparent,#000 38%)}
+
+/* Moving photo banner: two identical halves, so sliding by one half loops without a seam */
+.banner{position:relative;margin-top:14px;overflow:hidden}
+.banner-track{display:flex;width:max-content;animation:drift 70s linear infinite}
+.banner[data-paused=true] .banner-track,.banner:hover .banner-track{animation-play-state:paused}
+.banner-track>div{display:flex;gap:14px;padding-right:14px}
+.banner .photo{flex:none;width:clamp(250px,27vw,460px);aspect-ratio:4/5;border-radius:var(--r)}
+.banner-btn{position:absolute;right:var(--pad);bottom:18px;width:44px;height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(14,13,16,.66);color:var(--white);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);cursor:pointer}
+.banner-btn:hover{background:var(--accent-soft);color:var(--black)}
+@keyframes drift{to{transform:translateX(-50%)}}
+
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.voice{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(26px,2.8vw,44px);border-radius:var(--r);background:radial-gradient(90% 80% at 0 100%,rgba(64,1,20,.6),transparent 70%),var(--paper);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.voice blockquote{margin:0;font-family:var(--font-serif),serif;font-weight:500;font-size:clamp(23px,1.8vw,28px);line-height:1.3;color:var(--head)}
+.voice figcaption{font-size:16px;font-weight:500;color:var(--accent-soft)}
+/* Testimonials page: columns let long and short quotes pack without gaps */
+.wall{columns:2;column-gap:14px}
+.wall .voice{break-inside:avoid;margin-bottom:14px}
 
 /* One panel divided by hairlines */
 .ledger{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border-radius:var(--r);overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)}
@@ -159,7 +177,7 @@ body .cinema>.photo img{filter:saturate(.62) contrast(1.08) brightness(.74)!impo
 .ledger h3{margin:0 0 12px;font-family:var(--font-serif),serif;font-weight:500;font-size:clamp(25px,1.9vw,29px);line-height:1.12}
 .ledger p{margin:0;font-size:16px;line-height:1.55;color:var(--muted)}
 
-.finale{display:flex;flex-direction:column;align-items:center;gap:36px;text-align:center;padding:clamp(72px,11vw,170px) 24px;border-radius:var(--r);background:radial-gradient(58% 95% at 50% 118%,#8d1533,rgba(101,9,31,.5) 48%,transparent 78%),var(--paper);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.finale{display:flex;flex-direction:column;align-items:center;gap:36px;text-align:center;padding:clamp(72px,11vw,170px) 24px;border-radius:var(--r);background:radial-gradient(58% 95% at 50% 118%,#5c031b,rgba(54,0,15,.6) 48%,transparent 78%),var(--paper);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .finale .h2{font-size:clamp(46px,7vw,112px)}
 .finale .script{font-size:1.2em}
 
@@ -174,7 +192,7 @@ body .cinema>.photo img{filter:saturate(.62) contrast(1.08) brightness(.74)!impo
 .contact-form{grid-column:2;grid-row:1/4}
 /* Fills whatever height the form leaves beside it */
 .contact-photo{align-self:stretch;min-height:260px;border-radius:var(--r)}
-.form-card{padding:clamp(22px,3.4vw,44px);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);background:radial-gradient(80% 50% at 100% 0,rgba(125,14,46,.4),transparent 70%),var(--paper)}
+.form-card{padding:clamp(22px,3.4vw,44px);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);background:radial-gradient(80% 50% at 100% 0,rgba(64,1,20,.7),transparent 70%),var(--paper)}
 .form-card .field{gap:8px;font-size:15px}
 .form-card .field :is(input,textarea,select){width:100%;min-height:52px;padding:13px 16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:var(--sand);transition:border-color .2s,box-shadow .2s}
 .form-card .field :is(input,textarea,select):focus{border-color:var(--accent-soft);box-shadow:0 0 0 4px rgba(217,205,184,.14)}
@@ -189,6 +207,8 @@ body .cinema>.photo img{filter:saturate(.62) contrast(1.08) brightness(.74)!impo
 @media (min-width:901px){.bento>:nth-child(1) h3{font-size:clamp(32px,3.6vw,54px)}}
 @media (max-width:1100px){.ledger{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
+  .voices{grid-template-columns:minmax(0,1fr)}
+  .wall{columns:1}
   .cinema{min-height:0}
   .cinema .h1{max-width:none;font-size:clamp(34px,9.7vw,72px)}
   .cinema>.photo{position:relative;inset:auto;aspect-ratio:1/1.12;-webkit-mask-image:linear-gradient(0deg,transparent,#000 46%);mask-image:linear-gradient(0deg,transparent,#000 46%)}
@@ -286,7 +306,8 @@ body:has(.cinema) .header[data-top=true]{background:transparent;border-color:tra
 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}
+  .banner{overflow-x:auto}.banner-track{animation:none}.banner-track>div+div,.banner-btn{display:none}}
 
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

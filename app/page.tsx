@@ -5,8 +5,9 @@ import Lit from '@/components/Lit';
 import Reveal from '@/components/Reveal';
 import RotatingWord from '@/components/RotatingWord';
 import Photo from '@/components/Photo';
-import { SwingSequence } from '@/components/Figures';
-import { EVENTS, credentials, highlights, homeIntro, philosophy, programs } from '@/lib/content';
+import PhotoBanner from '@/components/PhotoBanner';
+import Quote from '@/components/Quote';
+import { EVENTS, credentials, highlights, homeIntro, philosophy, programs, testimonials } from '@/lib/content';
 
 export const metadata = pageMeta({ title: 'Golf Lessons in Melbourne, FL', description: 'Personalized golf lessons in Melbourne, FL. Over 6,200 lessons taught to beginners, juniors, adults, and women, plus group and corporate events.', path: '/' });
 
@@ -21,6 +22,8 @@ export default function Home() {
         <p className="lead">{homeIntro}</p>
         <div className="actions"><Link href="/contact" className="btn">Book a Lesson</Link><a href="#coaching" className="btn ghost">See coaching</a></div>
       </Cinema>
+
+      <PhotoBanner />
 
       <section className="wrap section pair">
         <div className="rim">
@@ -46,8 +49,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap section" aria-label="Frederique demonstrating a swing"><SwingSequence /></section>
-
       <section className="wrap section">
         <Reveal className="ember">
           <div className="copy">
@@ -62,6 +63,11 @@ export default function Home() {
       <section className="wrap section">
         <div className="title between"><h2 className="h2">Career highlights</h2><Link href="/about" className="btn ghost">About Frederique</Link></div>
         <ul className="ledger">{highlights.map(h => <li key={h.title}><h3>{h.title}</h3><p>{h.body}</p></li>)}</ul>
+      </section>
+
+      <section className="wrap section">
+        <div className="title between"><h2 className="h2">What students say</h2><Link href="/testimonials" className="btn ghost">All testimonials</Link></div>
+        <div className="voices">{['Thomas M.', 'DuBois J.', 'Mark S.'].map(n => <Quote key={n} {...testimonials.find(t => t.name === n)!} />)}</div>
       </section>
 
       <section className="wrap section">

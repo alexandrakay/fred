@@ -3,7 +3,7 @@ import { ImageResponse } from 'next/og';
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = 'image/png';
 
-const ground = '#0c0b0d', head = '#f7f7f8', ruby = '#65091f', muted = '#bdb9c1', champagne = '#d9cdb8';
+const ground = '#0c0b0d', head = '#f7f7f8', ruby = '#36000f', muted = '#bdb9c1', champagne = '#d9cdb8';
 
 // Satori needs TTF/OTF; Google Fonts serves TTF to clients that don't advertise woff2 support
 async function googleFont(family: string, weight = 400) {
