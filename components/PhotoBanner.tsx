@@ -4,13 +4,13 @@ import Photo from './Photo';
 import type { PhotoName } from '@/lib/photos';
 
 const slides: { name: PhotoName; position?: string }[] = [
-  { name: 'simulator', position: '50% 62%' },
   { name: 'swing1', position: '50% 0' },
   { name: 'juniorGroup', position: '50% 58%' },
   { name: 'swing2', position: '50% 0' },
   { name: 'juniorExtension', position: '50% 62%' },
   { name: 'swing3', position: '50% 0' },
   { name: 'armDrill', position: '40% 40%' },
+  { name: 'filmingSwing', position: '55% 45%' },
 ];
 
 export default function PhotoBanner() {

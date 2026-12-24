@@ -12,10 +12,6 @@ export const photos = {
   simulator: { src: '/photos/simulator.jpg', alt: 'Frederique helps a golfer hold the finish of a swing in an indoor simulator' },
   juniorGroup: { src: '/photos/junior-group.jpg', alt: 'Frederique with four junior golfers on the course' },
   juniorExtension: { src: '/photos/junior-extension.jpg', alt: 'Frederique guides a junior golfer through arm extension with a club' },
-  // Same photos with the background darkened behind the people, for the opening screens
-  heroReview: { src: '/photos/hero-review.jpg', alt: 'Frederique goes over a swing on a tablet with a student' },
-  heroConnection: { src: '/photos/hero-connection.jpg', alt: "Frederique checks a student's arm position during a drill" },
-  heroFilming: { src: '/photos/hero-filming.jpg', alt: "Frederique films a student's swing on a tablet from down the line" },
 } as const;
 
 // People cut out of their photo, on a clear background

@@ -1,6 +1,5 @@
 import { pageMeta } from '@/lib/seo';
 import { Suspense } from 'react';
-import Photo from '@/components/Photo';
 import ContactForm from './ContactForm';
 
 export const metadata = pageMeta({ title: 'Contact', description: 'Ask a question or book a golf lesson with Frederique Bruell in Melbourne, Merritt Island, Brevard County, or Seminole County, FL.', path: '/contact' });
@@ -19,7 +18,7 @@ export default function Contact() {
         <div><dt>Prices and packages</dt><dd>Ask in your message and Frederique will send the details.</dd></div>
         <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/frederiquebruell" target="_blank" rel="noreferrer">@frederiquebruell</a></dd></div>
       </dl>
-      <Photo name="armConnection" sizes="(max-width:900px) 1px, 46vw" position="50% 24%" className="contact-photo" />
+      <figure className="contact-quote"><blockquote>“Frederique was very fast in responding to messages. She was very clear and direct during our lesson, which was perfect.”</blockquote><figcaption>Chris C.</figcaption></figure>
     </div>
   );
 }

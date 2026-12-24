@@ -9,7 +9,7 @@ export const metadata = pageMeta({ title: 'Student Testimonials', description: '
 export default function Testimonials() {
   return (
     <>
-      <Cinema photo="heroFilming" position="60% 40%">
+      <Cinema photo="filmingSwing" position="60% 40%">
         <h1 className="h1">What students <span className="script" style={{ fontSize: '1.15em' }}>say.</span></h1>
         <p className="lead">Seven golfers on their lessons with Frederique, in their own words.</p>
       </Cinema>

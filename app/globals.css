@@ -1,3 +1,10 @@
+/* Registered as colors so the background and text can fade between dark and light together */
+@property --ground{syntax:'<color>';inherits:true;initial-value:#0e0d10}
+@property --head{syntax:'<color>';inherits:true;initial-value:#f7f7f8}
+@property --muted{syntax:'<color>';inherits:true;initial-value:#b4b0b8}
+@property --line{syntax:'<color>';inherits:true;initial-value:rgba(247,247,248,.18)}
+@property --script-ink{syntax:'<color>';inherits:true;initial-value:#d9cdb8}
+@property --accent-line{syntax:'<color>';inherits:true;initial-value:#d9cdb8}
 :root{
   /* Dark mode is Frederique's pick: black, the deep garnet from her color chart and cool champagne trim (never yellow) */
   --garnet:#3c040f;--garnet-lift:#6d1024;--garnet-bright:#36000f;--garnet-frame:#4a0417;
@@ -89,7 +96,7 @@ body:not(:has(.design-light)) .photo img{filter:saturate(.82) contrast(1.05) bri
 .design-light .sequence{--r:0;gap:2px}
 
 /* Launch pages: black, edge-to-edge photos, people cut out of their background, garnet as the one accent */
-.kicker{margin:0;font-family:var(--font-serif),serif;font-size:21px;font-weight:500;letter-spacing:.24em;line-height:1.3;color:var(--accent-soft)}
+.kicker{margin:0;font-family:var(--font-serif),serif;font-size:21px;font-weight:500;letter-spacing:.24em;line-height:1.3;color:var(--accent-line)}
 .soft{color:rgba(247,247,248,.62)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:34px}
 
@@ -97,7 +104,7 @@ body:not(:has(.design-light)) .photo img{filter:saturate(.82) contrast(1.05) bri
 .cinema .haze{position:absolute;inset:-60px;z-index:-3;filter:blur(38px) brightness(.3) saturate(.25)}
 .cinema .haze .photo{height:100%}
 .cinema>.photo{position:absolute;inset:0 0 0 34%;z-index:-2;background:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
-body .cinema>.photo img{filter:saturate(.88) contrast(1.03)!important}
+body .cinema>.photo img{filter:saturate(.62) contrast(1.08) brightness(.74)!important}
 /* Garnet light from the lower left, and a fade into the page */
 .cinema::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--ground),transparent 34%),linear-gradient(180deg,rgba(14,13,16,.66),transparent 20%),radial-gradient(60% 75% at 4% 88%,rgba(84,2,26,.62),transparent 70%)}
 .cinema .copy{flex:1;display:flex;align-items:center;padding-block:130px 40px}
@@ -115,22 +122,31 @@ body .cinema>.photo img{filter:saturate(.88) contrast(1.03)!important}
   .lit{view-timeline:--lit block}
   .lit span{animation:lit linear both;animation-timeline:--lit;animation-range:cover calc(14% + var(--p)*24%) cover calc(22% + var(--p)*24%)}
 }
-@keyframes lit{from{color:rgba(247,247,248,.2)}to{color:var(--head)}}
+@keyframes lit{from{color:color-mix(in srgb,var(--head) 20%,transparent)}to{color:var(--head)}}
+
+.flow{--tone-ms:.8s;background:var(--ground);color:var(--ink);transition:--ground var(--tone-ms),--head var(--tone-ms),--muted var(--tone-ms),--line var(--tone-ms),--script-ink var(--tone-ms),--accent-line var(--tone-ms)}
+.flow[data-now=light]{--ground:#eae8e6;--head:#141215;--ink:#141215;--muted:#4b484e;--line:rgba(20,18,21,.2);--script-ink:#5c0a20;--accent-line:#5c0a20}
+/* Photo sections stay dark whatever the page around them does */
+.night{--ground:#0e0d10;--head:#f7f7f8;--ink:#f7f7f8;--muted:#b4b0b8;--line:rgba(247,247,248,.18);--script-ink:#d9cdb8;--accent-line:#d9cdb8;color:var(--ink)}
 
 .arrow-link{display:inline-flex;align-items:center;gap:16px;width:max-content;max-width:100%;font-size:17px;font-weight:600;color:var(--head)}
 .arrow-link>span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-.arrow-link svg{flex:none;overflow:visible;color:var(--accent-soft)}
+.arrow-link svg{flex:none;overflow:visible;color:var(--accent-line)}
 .arrow-link path{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .arrow-link:hover{opacity:1}
 .arrow-link:hover path{transform:translateX(8px)}
-.centered{text-align:center;margin-bottom:clamp(32px,4vw,56px)}
+.centered{text-align:center;padding-block:clamp(48px,5vw,80px) clamp(36px,4vw,60px);font-size:clamp(52px,7vw,108px)}
+/* One statement per screen: a large line, then a short paragraph set in from the left */
+.creed{padding-block:clamp(110px,13vw,200px) clamp(80px,9vw,140px);display:grid;gap:clamp(28px,3vw,44px)}
+.creed .h2{max-width:15em;font-size:clamp(40px,6vw,92px);line-height:1.02}
+.creed .lead{margin-left:33.3%;max-width:33em;font-size:19px}
 
-/* The person stands in a garnet frame: the club and arms leave it at the top, the bottom edge crops the legs */
-.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center;margin-block:clamp(120px,15vw,230px) clamp(96px,11vw,170px)}
-.framed{position:relative;justify-self:center;width:min(100%,480px);aspect-ratio:5/6;border:14px solid var(--garnet-frame);background:radial-gradient(80% 70% at 60% 55%,#4b0418,transparent 75%);clip-path:inset(-60% -40% 0)}
+/* The person stands in front of a garnet block: the club and arms leave it, the bottom edge crops the legs */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center;padding-block:clamp(170px,19vw,290px) clamp(110px,12vw,180px)}
+.framed{position:relative;justify-self:center;width:min(100%,480px);aspect-ratio:5/6;background:var(--garnet-frame);clip-path:inset(-60% -40% 0)}
 .framed img{position:absolute;left:50%;top:-38%;width:134%;height:auto;max-width:none;transform:translateX(-55%)}
 .feature-copy{display:flex;flex-direction:column;gap:26px}
-.feature-copy .h2{font-size:clamp(36px,3.7vw,58px);line-height:1.08}
+.feature-copy .h2{font-size:clamp(44px,5.4vw,84px);line-height:1}
 .feature-copy .lead{max-width:34em}
 
 .panels{display:flex;height:clamp(520px,52vw,720px)}
@@ -150,12 +166,17 @@ body .panel[data-open=true] .photo img{filter:saturate(.85) contrast(1.05) brigh
 .halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#09080a}
 .halves .photo{min-height:clamp(480px,46vw,700px)}
 .halves.flip .photo{order:1}
+/* The photo slides a little slower than the page */
+@supports (animation-timeline:view()){
+  .halves .photo img{animation:slow linear both;animation-timeline:view()}
+}
+@keyframes slow{from{transform:scale(1.14) translateY(-5%)}to{transform:scale(1.14) translateY(5%)}}
 .halves-copy{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:clamp(48px,6vw,110px) clamp(28px,6vw,110px)}
 .halves.flip .halves-copy{padding-left:var(--pad)}
 .halves-copy .lead{max-width:34em}
 .halves-copy .arrow-link{margin-top:8px}
 
-.record{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,100px)}
+.record{display:grid;padding-block:clamp(100px,12vw,180px);grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,100px)}
 .record-head .h2{position:sticky;top:130px;font-size:clamp(44px,6vw,92px);line-height:.95}
 .record ul{list-style:none;margin:0;padding:0}
 .record li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px 40px;padding-block:30px;border-bottom:1px solid var(--line)}
@@ -164,7 +185,7 @@ body .panel[data-open=true] .photo img{filter:saturate(.85) contrast(1.05) brigh
 .record h3{margin:0;font-family:var(--font-serif),serif;font-weight:500;font-size:clamp(27px,2.2vw,34px);line-height:1.1}
 .record p{margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
 
-.spotlight{margin-top:clamp(120px,13vw,200px);background:linear-gradient(90deg,transparent 40%,rgba(54,0,15,.75)),var(--paper)}
+.spotlight{background:linear-gradient(90deg,transparent 40%,rgba(54,0,15,.75)),var(--paper)}
 .spotlight-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end}
 .spotlight-copy{align-self:center;padding-block:clamp(64px,7vw,110px)}
 .stack{display:grid;margin-block:32px 36px}
@@ -176,16 +197,13 @@ body .panel[data-open=true] .photo img{filter:saturate(.85) contrast(1.05) brigh
 .spotlight-nav .arrow-link{margin-left:18px}
 .ring{width:48px;height:48px;padding:0;border:1px solid rgba(247,247,248,.4);border-radius:50%;display:grid;place-items:center;background:none;color:var(--white);cursor:pointer;transition:background .3s,color .3s}
 .ring:hover{background:var(--accent-soft);color:var(--black)}
-.spotlight-figure{position:relative;margin-top:-90px}
+.spotlight-figure{position:relative;padding-top:60px}
 .spotlight-figure img{position:relative;display:block;width:100%;max-width:640px;height:auto;margin-left:auto}
 .spotlight-figure .mark{position:absolute;right:0;bottom:-.52em;font-family:var(--font-serif),serif;font-size:clamp(380px,46vw,700px);line-height:1;color:rgba(247,247,248,.05)}
 
 .finale{display:flex;flex-direction:column;align-items:center;gap:40px;text-align:center;padding:clamp(110px,15vw,230px) 24px clamp(90px,12vw,180px)}
 .finale .h2{font-size:clamp(48px,8vw,128px)}
 .finale .script{font-size:1.2em}
-.words{display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center;margin:0;padding-block:clamp(96px,12vw,190px)}
-.words .h2{max-width:19em}
-.words .script{font-size:60px;line-height:1}
 
 
 /* Moving photo banner: two identical halves, so sliding by one half loops without a seam */
@@ -208,8 +226,9 @@ body .panel[data-open=true] .photo img{filter:saturate(.85) contrast(1.05) brigh
 .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:36px 56px;align-items:start}
 /* Beside everything on desktop; on phones it comes right after the introduction */
 .contact-form{grid-column:2;grid-row:1/4}
-/* Fills whatever height the form leaves beside it */
-.contact-photo{align-self:stretch;min-height:260px;border-radius:var(--r)}
+.contact-quote{margin:12px 0 0;padding-top:32px;border-top:1px solid var(--line)}
+.contact-quote blockquote{margin:0;max-width:22em;font-family:var(--font-serif),serif;font-weight:500;font-size:clamp(25px,2vw,31px);line-height:1.25;color:var(--head)}
+.contact-quote figcaption{margin-top:16px;font-size:16px;font-weight:500;color:var(--accent-soft)}
 .form-card{padding:clamp(22px,3.4vw,44px);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);background:radial-gradient(80% 50% at 100% 0,rgba(64,1,20,.7),transparent 70%),var(--paper)}
 .form-card .field{gap:8px;font-size:15px}
 .form-card .field :is(input,textarea,select){width:100%;min-height:52px;padding:13px 16px;border:1px solid rgba(255,255,255,.12);border-radius:2px;background:var(--sand);transition:border-color .2s,box-shadow .2s}
@@ -235,14 +254,13 @@ body .panel[data-open=true] .photo img{filter:saturate(.85) contrast(1.05) brigh
   .record li{grid-template-columns:minmax(0,1fr)}
   .record-head .h2{position:static}
   .spotlight-copy{padding-bottom:0}
-  .spotlight-figure{margin-top:0}
+  .creed .lead{margin-left:0}
   .cinema{min-height:0}
   .cinema .h1{max-width:none;font-size:clamp(34px,9.7vw,72px)}
   .cinema>.photo{position:relative;inset:auto;aspect-ratio:1/1.12;-webkit-mask-image:linear-gradient(0deg,transparent,#000 46%);mask-image:linear-gradient(0deg,transparent,#000 46%)}
   .cinema .copy{margin-top:-110px;padding-block:0 28px}
   .proof{grid-template-columns:1fr 1fr}
   .contact-grid{grid-template-columns:minmax(0,1fr)}
-  .contact-photo{display:none}
   .contact-grid{grid-template-rows:none}
   .contact-form{grid-column:1;grid-row:auto}
 }
@@ -364,5 +382,7 @@ body:has(.cinema) .header[data-top=true]{background:transparent;border-color:tra
 
 @media (prefers-reduced-motion:reduce){
   .lit span,.fig-wrap .strobe line,.reveal .trace,.hero-photo,.hero-photo img,.rotator-word,.dialog[open],.dialog[open]::backdrop,.play.pulse{animation:none!important}
+  .flow{--tone-ms:0s}
+  .halves .photo img{animation:none}
   .panel,.panel img,.panel-copy>span,.stack figure,.arrow-link path,.header,.mobile-menu,.mobile-menu nav a,.card-link .ph,.row{transition:none}
 }

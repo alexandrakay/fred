@@ -89,15 +89,15 @@ export const insights = [
 
 // Student testimonials from Frederique's own sheet, word for word
 export const testimonials = [
+  { name: 'Alexandra M.', text: 'With MS, I couldn’t feel the moves other coaches described. I nearly quit. Frederique kept trying new ways to explain movements until they finally worked for my body.' },
   { name: 'Nick B.', text: 'Frederique isn’t just the golf coach you want—she’s the coach you need. Over the past year and a half, she has helped me better understand my golf swing, improve how I move, and become a more efficient player. With a focus on tightening my dispersion and creating more repeatable movement, I’ve gone from an 8 handicap to a +2. Just as importantly, we achieved pain-free golf and continued building from there. Frederique genuinely invests in her players and their improvement, and her level of care is second to none.' },
   { name: 'John S.', text: 'When I met Frederique, I asked her if she would feel comfortable taking me on as a student. I am a 70 y/o, self taught, left-handed male golfer that has been playing for over 50 years. My golf game was a patchwork of swing thoughts and techniques to account for the reduced mobility that comes with age. The golf swing was as expected, inconsistent and unpredictable. My concern with asking her was whether she felt comfortable adjusting her teaching techniques to my left-handed old man’s game. After six months, I couldn’t be more pleased with my swing and results on the golf course. Frederique’s pleasant personality, understanding of the game and willingness to work with me to find solutions with my age-related physical limitations makes lessons enjoyable and has added yardage and consistency throughout the golf bag. And we’re not done yet!' },
   { name: 'Chris C.', text: 'Frederique was very fast in responding to messages. She was very clear and direct during our lesson, which was perfect. Being direct and clear sets up realistic expectations. She’s very knowledgeable and patient, she has the tools and equipment needed to be an effective instructor. I have already scheduled more lessons with her and am looking forward to learning from her.' },
   { name: 'DuBois J.', text: 'I started working with Frederique online, immediately I saw an instant change in my swing path. I decided to take my lessons to another level. I flew to Orlando and booked four power lessons. I can truly say Frederique cares about her students, I would definitely recommend her services to anyone who is serious about golf….' },
   { name: 'Thomas M.', text: 'Frederique did a superb job in diagnosing my swing and helping me correct the flaws with my long irons. We’ll definitely be back for more lessons the next time I’m visiting the area.' },
   { name: 'Mark S.', text: 'Such a great 1st lesson that I’ve decided on a package. A great help. Clear instructions, so that the things you need to work on are understandable to you. Great videos and feedback to see the positive changes that you are making.' },
-  { name: 'Alexandra M.', text: 'With MS, I couldn’t feel the moves other coaches described. I nearly quit. Frederique kept trying new ways to explain movements until they finally worked for my body.' },
 ];
-export const msQuote = testimonials[6].text;
+export const msQuote = testimonials[0].text;
 export const lessonTypes = ['Private Instruction', 'Beginner Development', 'Juniors', "Women's Clinics", EVENTS];
 
 // The launch site

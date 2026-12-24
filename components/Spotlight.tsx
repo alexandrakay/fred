@@ -5,14 +5,14 @@ import ArrowLink from './ArrowLink';
 import { cutouts } from '@/lib/photos';
 import { testimonials } from '@/lib/content';
 
-const picks = ['Thomas M.', 'DuBois J.', 'Mark S.', 'Chris C.'].map(n => testimonials.find(t => t.name === n)!);
+const picks = ['Alexandra M.', 'Thomas M.', 'DuBois J.', 'Mark S.', 'Chris C.'].map(n => testimonials.find(t => t.name === n)!);
 
 // One testimonial at a time. All of them share one grid cell, so the section keeps its height
 export default function Spotlight() {
   const [i, setI] = useState(0);
   const go = (d: number) => setI(n => (n + d + picks.length) % picks.length);
   return (
-    <section className="spotlight">
+    <section className="spotlight night">
       <div className="wrap spotlight-grid">
         <div className="spotlight-copy">
           <h2 className="h2">What students say</h2>
