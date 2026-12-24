@@ -16,7 +16,6 @@ export const photos = {
 
 // People cut out of their photo, on a clear background
 export const cutouts = {
-  smile: { src: '/photos/cut-smile.webp', width: 538, height: 1004, alt: 'Frederique smiles while guiding a junior golfer through arm extension with a club' },
   swing: { src: '/photos/cut-swing.webp', width: 670, height: 650, alt: 'Frederique in the follow-through of a swing' },
 };
 

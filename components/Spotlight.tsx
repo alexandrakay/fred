@@ -12,7 +12,7 @@ export default function Spotlight() {
   const [i, setI] = useState(0);
   const go = (d: number) => setI(n => (n + d + picks.length) % picks.length);
   return (
-    <section className="spotlight night">
+    <section className="spotlight">
       <div className="wrap spotlight-grid">
         <div className="spotlight-copy">
           <h2 className="h2">What students say</h2>
@@ -25,7 +25,7 @@ export default function Spotlight() {
             <ArrowLink href="/testimonials">All testimonials</ArrowLink>
           </div>
         </div>
-        <div className="spotlight-figure"><span className="mark" aria-hidden="true">”</span><Image {...cutouts.swing} alt={cutouts.swing.alt} sizes="(max-width:900px) 100vw, 50vw" /></div>
+        <div className="spotlight-figure"><Image {...cutouts.swing} alt={cutouts.swing.alt} sizes="(max-width:900px) 100vw, 50vw" /></div>
       </div>
     </section>
   );
