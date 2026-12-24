@@ -9,7 +9,7 @@ import PhotoBanner from '@/components/PhotoBanner';
 import Reveal from '@/components/Reveal';
 import RotatingWord from '@/components/RotatingWord';
 import Row from '@/components/Row';
-import Spotlight from '@/components/Spotlight';
+import Voices from '@/components/Voices';
 import { EVENTS, about, homeIntro, philosophy } from '@/lib/content';
 
 export const metadata = pageMeta({ title: 'Golf Lessons in Melbourne, FL', description: 'Personalized golf lessons in Melbourne, FL. Over 6,200 lessons taught to beginners, juniors, adults, and women, plus group and corporate events.', path: '/' });
@@ -43,6 +43,7 @@ export default function Home() {
           <p className="lead">{about.approach.body}</p>
           <ArrowLink href="/about">Meet Frederique</ArrowLink>
         </Row>
+        <Voices />
         <Row photo="simulator" position="50% 62%" flip>
           <h2 className="h2">Group &amp; corporate events</h2>
           <p className="lead">Planning golf for friends, family, a team, or your company? Tell Frederique how many people and when.</p>
@@ -50,8 +51,6 @@ export default function Home() {
         </Row>
       </div>
       <PhotoBanner />
-
-      <Spotlight />
       <Finale>Let's build your <span className="script">better game.</span></Finale>
     </>
   );

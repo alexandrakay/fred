@@ -14,9 +14,4 @@ export const photos = {
   juniorExtension: { src: '/photos/junior-extension.jpg', alt: 'Frederique guides a junior golfer through arm extension with a club' },
 } as const;
 
-// People cut out of their photo, on a clear background
-export const cutouts = {
-  swing: { src: '/photos/cut-swing.webp', width: 670, height: 650, alt: 'Frederique in the follow-through of a swing' },
-};
-
 export type PhotoName = keyof typeof photos;
