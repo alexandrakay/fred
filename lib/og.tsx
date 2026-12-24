@@ -3,7 +3,7 @@ import { ImageResponse } from 'next/og';
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = 'image/png';
 
-const ground = '#f3f3f4', head = '#141215', garnet = '#3c040f', garnetLift = '#6d1024', muted = '#4b484e', champagne = '#b9ab92';
+const ground = '#0c0b0d', head = '#f7f7f8', ruby = '#7a0f2b', muted = '#bdb9c1', champagne = '#d9cdb8';
 
 // Satori needs TTF/OTF; Google Fonts serves TTF to clients that don't advertise woff2 support
 async function googleFont(family: string, weight = 400) {
@@ -39,15 +39,15 @@ export async function ogCard({ title, script, kicker }: { title: string; script:
           <div style={{ display: 'flex', flexDirection: 'column', color: head }}>
             <span style={{ fontFamily: 'Serif', fontSize: 76, lineHeight: 1.02, letterSpacing: -1.5, maxWidth: 860 }}>{title}</span>
             <span style={{ display: 'flex', marginTop: 4 }}>
-              <span style={{ fontFamily: 'Script', fontSize: 96, color: garnetLift, lineHeight: 1.15, padding: '0 8px', backgroundImage: `linear-gradient(transparent 82%, ${champagne} 82%, ${champagne} 84%, transparent 84%)` }}>{script}</span>
+              <span style={{ fontFamily: 'Script', fontSize: 96, color: champagne, lineHeight: 1.15, padding: '0 8px', backgroundImage: `linear-gradient(transparent 82%, ${champagne} 82%, ${champagne} 84%, transparent 84%)` }}>{script}</span>
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 22, color: muted }}>
-            <span style={{ width: 10, height: 10, background: garnetLift }} />
+            <span style={{ width: 10, height: 10, background: champagne }} />
             {kicker}
           </div>
         </div>
-        <div style={{ width: 22, background: garnet }} />
+        <div style={{ width: 22, background: ruby }} />
       </div>
     ),
     { ...ogSize, fonts: await fonts() },

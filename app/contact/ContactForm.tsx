@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { lessonTypes } from '@/lib/content';
+import { EVENTS, lessonTypes } from '@/lib/content';
 
 // Form service address (Formspree or similar). Until it is set, the form says plainly that nothing was sent
 const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
@@ -12,6 +12,7 @@ export default function ContactForm() {
   const exact = has(t => t);
   const start = Math.max(0, exact >= 0 ? exact : has(t => t.split(' ')[0]));
   const [lt, setLt] = useState(start);
+  const event = lessonTypes[lt] === EVENTS;
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<'' | 'preview' | 'failed'>('');
@@ -48,9 +49,13 @@ export default function ContactForm() {
             <label className="field">Name<input required name="name" placeholder="Your name" /></label>
             <label className="field">Email<input required type="email" name="email" placeholder="you@email.com" /></label>
             <label className="field">Phone <span style={{ fontWeight: 400, color: 'var(--muted)' }}>(optional)</span><input type="tel" name="phone" placeholder="(321) 555-0123" /></label>
-            <label className="field">Experience<select name="experience"><option>New to golf</option><option>Recreational golfer</option><option>Competitive junior</option><option>Competitive adult</option></select></label>
+            {event ? <>
+              <label className="field">Who is it for?<select name="group"><option>Friends</option><option>Family</option><option>Team</option><option>Company</option></select></label>
+              <label className="field">How many people?<input required type="number" min="2" inputMode="numeric" name="people" placeholder="12" /></label>
+              <label className="field">When? <span style={{ fontWeight: 400, color: 'var(--muted)' }}>(a rough idea is fine)</span><input name="when" placeholder="A Saturday in March" /></label>
+            </> : <label className="field">Experience<select name="experience"><option>New to golf</option><option>Recreational golfer</option><option>Experienced golfer</option></select></label>}
           </div>
-          <label className="field">Tell Frederique about your game<textarea name="message" rows={4} placeholder="Goals, experience, anything about how your body moves..." /></label>
+          <label className="field">{event ? 'Anything else Frederique should know?' : 'Tell Frederique about your game'}<textarea name="message" rows={4} placeholder={event ? 'Place, occasion, whether people have played before...' : 'Goals, experience, anything about how your body moves...'} /></label>
           <input type="text" name="company" tabIndex={-1} autoComplete="off" style={{ display: 'none' }} aria-hidden="true" />
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
             <span style={{ fontSize: 13, color: 'var(--muted)' }}>Interested in: <strong style={{ color: 'var(--head)' }}>{lessonTypes[lt]}</strong></span>

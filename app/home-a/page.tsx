@@ -4,7 +4,7 @@ import Reveal from '@/components/Reveal';
 import RotatingWord from '@/components/RotatingWord';
 import Photo from '@/components/Photo';
 import Placeholder from '@/components/Placeholder';
-import { Method, SwingSequence } from '@/components/Figures';
+import { SwingSequence } from '@/components/Figures';
 import VideoButton from '@/components/VideoButton';
 import { credentials, principles, programs, msQuote, philosophy } from '@/lib/content';
 
@@ -12,19 +12,19 @@ export const metadata = pageMeta({ title: 'Home design A', description: 'Home pa
 
 export default function HomeA() {
   return (
-    <>
+    <div className="design-light">
       <section className="wrap split" style={{ paddingTop: 24 }}>
         <Reveal style={{ display: 'flex', flexDirection: 'column', gap: 36, paddingBottom: 12 }}>
           <span className="eyebrow">Golf instruction · Melbourne, FL</span>
           <h1 className="h1">Better golf starts with understanding<br /><RotatingWord className="script hl hl-script" /></h1>
           <p className="lead" style={{ maxWidth: 400 }}>Individualized coaching from a former Division I captain and Ohio State Amateur Champion.</p>
-          <div style={{ display: 'flex', gap: 24, alignItems: 'center' }}><Link href="/contact" className="btn">Book a Lesson</Link><Link href="/coaching" className="link">Explore coaching →</Link></div>
+          <div style={{ display: 'flex', gap: 24, alignItems: 'center' }}><Link href="/contact" className="btn">Book a Lesson</Link><a href="#coaching" className="link">Explore coaching ↓</a></div>
         </Reveal>
         <Reveal delay={120}><Photo name="videoReview" hero sizes="(max-width:900px) 100vw, 58vw" position="50% 32%" style={{ height: 'min(78vh,760px)' }} /></Reveal>
       </section>
 
       <Reveal className="wrap stats" style={{ marginTop: 120 }}>
-        {credentials.map(c => <div key={c.big} className="stat"><b style={{ fontStyle: c.italic ? 'italic' : 'normal' }}>{c.big}</b><span>{c.small}</span></div>)}
+        {credentials.map(c => <div key={c.big} className="stat"><b >{c.big}</b><span>{c.small}</span></div>)}
       </Reveal>
 
       <section className="wrap section label-col">
@@ -38,14 +38,13 @@ export default function HomeA() {
       </section>
 
       <section className="wrap section" style={{ display: 'flex', flexDirection: 'column', gap: 48 }}>
-        <Method titleStyle={{ fontFamily: 'var(--font-serif)', fontWeight: 500, fontSize: 30, lineHeight: 1.05 }} />
         <SwingSequence />
       </section>
 
-      <section className="wrap section">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 28 }}><span className="eyebrow">Coaching</span><Link href="/coaching" className="link" style={{ fontSize: 14 }}>All programs →</Link></div>
+      <section id="coaching" className="wrap section" style={{ scrollMarginTop: 110 }}>
+        <span className="eyebrow" style={{ display: 'block', marginBottom: 28 }}>Coaching</span>
         <div className="rows">
-          {programs.map((p, i) => <Link key={p.id} href={'/coaching#' + p.id} className="row"><span className="mono" style={{ fontSize: 11 }}>0{i + 1}</span><span className="name" style={{ fontStyle: p.italic ? 'italic' : 'normal' }}>{p.name}</span><span className="desc">{p.blurb}</span><span className="arr accent-ink" style={{ fontSize: 20 }}>→</span></Link>)}
+          {programs.map((p, i) => <Link key={p.id} href={'/contact?type=' + encodeURIComponent(p.type)} className="row"><span className="mono" style={{ fontSize: 11 }}>0{i + 1}</span><span className="name" style={{ fontStyle: p.italic ? 'italic' : 'normal' }}>{p.name}</span><span className="desc">{p.blurb}</span><span className="arr accent-ink" style={{ fontSize: 20 }}>→</span></Link>)}
         </div>
       </section>
 
@@ -69,7 +68,7 @@ export default function HomeA() {
       </section>
 
       <section className="wrap section">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 28 }}><span className="eyebrow">Instruction in action</span><Link href="/insights" className="link" style={{ fontSize: 14 }}>Golf Insights →</Link></div>
+        <span className="eyebrow" style={{ display: 'block', marginBottom: 28 }}>Instruction in action</span>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 20 }}>
           {([['Before & after: swing sequencing', 'filmingSwing'], ['Clubface awareness drill', 'extensionDrill'], ['Crisper chip contact', 'setupHelp']] as const).map(([t, photo]) => <VideoButton key={t} title={t} className="card-link" style={{ display: 'flex', flexDirection: 'column', gap: 12, textAlign: 'left' }}><Photo name={photo} play sizes="(max-width:700px) 100vw, 33vw" style={{ aspectRatio: '4/5', width: '100%' }} /><span style={{ fontSize: 15, fontWeight: 500, color: 'var(--head)' }}>{t}</span></VideoButton>)}
         </div>
@@ -81,6 +80,6 @@ export default function HomeA() {
           <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}><Link href="/contact" className="btn light">Book a Lesson</Link><Link href="/contact" style={{ fontWeight: 600 }}>Ask a question →</Link></div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -2,7 +2,7 @@
 import { usePathname } from 'next/navigation';
 import { futurePages } from '@/lib/content';
 
-const later = futurePages[1].links.map(l => l.href);
+const later = [...futurePages[1].links.map(l => l.href), '/insights'];
 
 export default function MockNote() {
   if (!later.includes(usePathname())) return null;

@@ -4,7 +4,7 @@ import Reveal from '@/components/Reveal';
 import RotatingWord from '@/components/RotatingWord';
 import Placeholder from '@/components/Placeholder';
 import Photo from '@/components/Photo';
-import { Method, SwingSequence } from '@/components/Figures';
+import { SwingSequence } from '@/components/Figures';
 import { credentials, programs, msQuote, clinics, philosophy } from '@/lib/content';
 
 export const metadata = pageMeta({ title: 'Home design C', description: 'Home page design C for Frederique Bruell Golf.', path: '/home-c', noindex: true });
@@ -15,17 +15,17 @@ const muted = 'var(--muted)';
 
 export default function HomeC() {
   return (
-    <div style={{ background: 'var(--ground)', fontFamily: 'var(--font-inst)', color: 'var(--head)' }}>
+    <div className="design-light" style={{ background: 'var(--ground)', fontFamily: 'var(--font-inst)', color: 'var(--head)' }}>
       <section className="c-hero sheet">
         <Photo name="videoReview" hero sizes="(max-width:900px) 100vw, 56vw" position="50% 30%" />
         <Reveal style={{ padding: 'clamp(40px,5vw,72px) var(--pad)', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 28 }}>
           <span style={{ ...bod, fontSize: 11, letterSpacing: '.36em' }}>MELBOURNE · FLORIDA</span>
           <h1 style={{ ...bod, margin: 0, fontSize: 'clamp(40px,4.4vw,64px)', lineHeight: 1.02 }}>Better golf starts with understanding <RotatingWord className="hl" style={{ ...all, fontSize: '1.35em', lineHeight: .8 }} /></h1>
-          <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}><Link href="/contact" className="btn light">Book a Lesson</Link><Link href="/coaching" className="link" style={{ color: 'inherit' }}>Explore coaching →</Link></div>
+          <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}><Link href="/contact" className="btn light">Book a Lesson</Link><a href="#coaching" className="link" style={{ color: 'inherit' }}>Explore coaching ↓</a></div>
         </Reveal>
       </section>
       <Reveal className="c-stats">
-        {credentials.map(c => <div key={c.big}><span style={{ ...bod, fontSize: 'clamp(28px,3vw,40px)', lineHeight: 1.15, fontStyle: c.italic ? 'italic' : 'normal' }}>{c.big}</span><span style={{ fontSize: 13, color: muted }}>{c.small}</span></div>)}
+        {credentials.map(c => <div key={c.big}><span style={{ ...bod, fontSize: 'clamp(28px,3vw,40px)', lineHeight: 1.15 }}>{c.big}</span><span style={{ fontSize: 13, color: muted }}>{c.small}</span></div>)}
       </Reveal>
       <section style={{ margin: '160px auto 0', maxWidth: 980, padding: '0 var(--pad)', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 48 }}>
         <span style={{ ...all, fontSize: 56, lineHeight: .8 }} className="accent-ink">the philosophy</span>
@@ -33,14 +33,11 @@ export default function HomeC() {
         <Reveal as="p" style={{ margin: 0, fontSize: 17, lineHeight: 1.7, color: muted, maxWidth: 680 }}>{philosophy.body}</Reveal>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>{['Individualized', 'Repeatable', 'Sustainable', 'Confidence-building'].map(t => <span key={t} style={{ border: '1px solid var(--rule)', borderRadius: 2, padding: '9px 18px', fontSize: 14 }}>{t}</span>)}</div>
       </section>
-      <section style={{ margin: '140px var(--pad) 0', display: 'flex', flexDirection: 'column', gap: 40 }}>
-        <SwingSequence />
-        <Method titleStyle={{ ...bod, fontSize: 28, lineHeight: 1.1 }} />
-      </section>
-      <section style={{ marginTop: 160, display: 'flex', flexDirection: 'column', gap: 28 }}>
+      <section style={{ margin: '140px var(--pad) 0' }}><SwingSequence /></section>
+      <section id="coaching" style={{ marginTop: 160, scrollMarginTop: 110, display: 'flex', flexDirection: 'column', gap: 28 }}>
         <div style={{ padding: '0 var(--pad)', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}><h2 style={{ ...bod, margin: 0, fontSize: 'clamp(40px,4vw,60px)' }}>Coaching</h2><span style={{ fontSize: 13, color: muted }}>Scroll →</span></div>
         <div style={{ display: 'flex', gap: 16, overflowX: 'auto', scrollSnapType: 'x mandatory', scrollPaddingInline: 'var(--pad)', padding: '0 var(--pad) 12px' }}>
-          {programs.map(p => <Link key={p.id} href={'/coaching#' + p.id} style={{ flex: 'none', width: 320, scrollSnapAlign: 'start', display: 'flex', flexDirection: 'column', gap: 14 }}><Photo name={p.photo} sizes="320px" style={{ aspectRatio: '4/5' }}>{p.italic && <span className="tag" style={{ position: 'absolute', left: 16, bottom: 16 }}>Clinics</span>}</Photo><span style={{ ...bod, fontSize: 26, fontStyle: p.italic ? 'italic' : 'normal' }}>{p.name}</span><span style={{ fontSize: 14, color: muted }}>{p.blurb}</span></Link>)}
+          {programs.map(p => <Link key={p.id} href={'/contact?type=' + encodeURIComponent(p.type)} style={{ flex: 'none', width: 320, scrollSnapAlign: 'start', display: 'flex', flexDirection: 'column', gap: 14 }}><Photo name={p.photo} sizes="320px" style={{ aspectRatio: '4/5' }}>{p.italic && <span className="tag" style={{ position: 'absolute', left: 16, bottom: 16 }}>Clinics</span>}</Photo><span style={{ ...bod, fontSize: 26, fontStyle: p.italic ? 'italic' : 'normal' }}>{p.name}</span><span style={{ fontSize: 14, color: muted }}>{p.blurb}</span></Link>)}
         </div>
       </section>
       <section style={{ margin: '160px var(--pad) 0', background: 'var(--black)', color: 'var(--white)', padding: 'clamp(40px,6vw,80px) clamp(22px,4vw,56px)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,320px),1fr))', gap: 56, alignItems: 'center' }}>

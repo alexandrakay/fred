@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   title: { default: 'Frederique Bruell Golf | Golf Lessons in Melbourne, FL', template: '%s | ' + SITE_NAME },
   openGraph: { siteName: SITE_NAME, type: 'website', locale: 'en_US' },
   twitter: { card: 'summary_large_image' },
-  description: 'Individualized golf instruction in Melbourne, Brevard County, and Seminole County. Private lessons, competitive junior and adult coaching, and women\'s clinics.',
+  description: 'Individualized golf instruction in Melbourne, Brevard County, and Seminole County. Private lessons, beginner and junior coaching, women\'s clinics, and group and corporate events.',
 };
 
 // Local business structured data for search; only facts already public on her site and in the PRD
@@ -30,7 +30,7 @@ const jsonLd = {
   '@type': 'SportsActivityLocation',
   name: SITE_NAME,
   url: SITE_URL,
-  description: 'Individualized golf instruction for juniors, adults, competitors, and women.',
+  description: 'Individualized golf instruction for beginners, juniors, adults, women, and corporate groups.',
   areaServed: ['Melbourne, FL', 'Merritt Island, FL', 'Brevard County, FL', 'Seminole County, FL'],
   sameAs: ['https://www.instagram.com/frederiquebruell'],
   founder: { '@type': 'Person', name: 'Frederique Bruell', jobTitle: 'Golf Instructor', alumniOf: 'Elon University' },

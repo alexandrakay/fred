@@ -3,6 +3,7 @@ import { pageMeta } from '@/lib/seo';
 import Reveal from '@/components/Reveal';
 import Photo from '@/components/Photo';
 import ClinicList from './ClinicList';
+import { EVENTS } from '@/lib/content';
 
 export const metadata = pageMeta({ title: "Women's Golf Clinics", description: "Women's golf clinics in Melbourne, FL for every skill level. Improve your game, meet other women who play, and build confidence.", path: '/womens-clinics', noindex: true });
 
@@ -37,8 +38,8 @@ export default function Clinics() {
         {['confidence', 'friendships made'].map((t, i) => <Reveal key={t} delay={i * 120} style={{ display: 'flex', flexDirection: 'column', gap: 18, borderTop: '1px solid var(--head)', paddingTop: 28, color: 'var(--head)' }}><p className="serif" style={{ margin: 0, fontWeight: 500, fontStyle: 'italic', fontSize: 32, lineHeight: 1.15 }}>Clinic testimonial about {t} goes here once approved.</p><span style={{ fontSize: 14, color: 'var(--muted)' }}>Clinic participant · placeholder</span></Reveal>)}
       </section>
       <section style={{ margin: '140px var(--pad) 0', background: 'var(--brand)', color: 'var(--on-brand)', padding: '72px 56px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 32, flexWrap: 'wrap' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 560 }}><h2 className="serif" style={{ margin: 0, fontWeight: 500, fontSize: 'clamp(36px,3.6vw,54px)', lineHeight: 1.05 }}>Planning a group or company outing?</h2><p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, opacity: .85 }}>Private clinics can be arranged for friends, teams, and workplaces.</p></div>
-        <Link href={'/contact?type=' + encodeURIComponent("Women's Clinics")} className="btn accent">Ask about a private clinic</Link>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 560 }}><h2 className="serif" style={{ margin: 0, fontWeight: 500, fontSize: 'clamp(36px,3.6vw,54px)', lineHeight: 1.05 }}>Planning a group or company outing?</h2><p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, opacity: .85 }}>Private clinics can be arranged for friends, families, teams, and corporate groups.</p></div>
+        <Link href={'/contact?type=' + encodeURIComponent(EVENTS)} className="btn accent">Plan a group event</Link>
       </section>
     </>
   );

@@ -18,7 +18,7 @@ npm run dev
 | `/about` | About Frederique (launch) |
 | `/contact` | Contact and lesson inquiries (launch) |
 | `/home-a`, `/home-b`, `/home-c` | The three full home page designs |
-| `/coaching`, `/womens-clinics`, `/students`, `/insights` | Pages for later |
+| `/womens-clinics`, `/students` | Pages for later (`/insights` is saved but not linked) |
 
 Everything outside the launch pages is in the header's "Future pages" menu and hidden from search engines. Set `SHOW_FUTURE_PAGES` to `false` in `lib/content.ts` to remove the menu on launch day.
 
@@ -31,7 +31,7 @@ Pushes to `main` deploy on Vercel (framework preset: Next.js).
 - `lib/content.ts` — programs, clinics, stories, insights (edit copy here)
 - `app/globals.css` — colors, type and layout classes
 - `lib/photos.ts` — photo files and alt text
-- `components/Figures.tsx` — swing diagrams and the annotated swing sequence
+- `components/Figures.tsx` — the swing diagram (home design B) and the swing photo banner
 - `components/` — Header, Footer, Reveal (scroll fade-in), RotatingWord, Placeholder
 
 ## Before launch
