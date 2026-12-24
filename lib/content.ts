@@ -1,11 +1,37 @@
 import type { PhotoName } from './photos';
 
 export const credentials = [
-  { big: '2008', small: "Women's Ohio State Amateur Champion" },
+  { big: '6,200+', small: 'Private and group lessons taught' },
+  { big: '8 years', small: 'Coaching experience' },
   { big: 'Division I', small: 'Captain, Elon University' },
-  { big: '8 years', small: 'Professional competition' },
-  { big: 'Sean Foley', small: 'Continued training', italic: true },
+  { big: '2008', small: "Women's Ohio State Amateur Champion" },
 ];
+
+// Frederique's own list, in her words and her order: coaching first, playing career after
+export const highlights = [
+  { title: '8 Years of Coaching Experience', body: 'Over 6,200 private and group lessons taught to golfers of all ages and abilities, from beginners to competitive players.' },
+  { title: 'Personalized Player Development', body: 'Individualized coaching programs incorporating video analysis, sensory feedback, swing mechanics, purposeful practice, and on-course strategy.' },
+  { title: 'Operation 36 Program', body: 'Assisted with instruction at Rockledge Country Club, emphasizing progressive skill development, scoring, and on-course confidence.' },
+  { title: 'Women’s Golf & Ladies Clinics', body: 'Lead instructor for Back Nine Ladies Clinics throughout Brevard County and the Ladies Only Intro to Golf Series, with a passion for empowering women through golf.' },
+  { title: 'Corporate Golf Instruction', body: 'Led the Mitsubishi Power Intro to Golf Lesson Series, introducing corporate professionals to golf fundamentals, rules, etiquette, and on-course confidence.' },
+  { title: '8 Years of Professional Golf', body: 'Firsthand competitive experience in tournament preparation, course management, and performance under pressure.' },
+  { title: 'Division I Collegiate Golf', body: 'Former captain of the Elon University women’s golf team.' },
+  { title: '2008 Women’s Ohio State Amateur Champion', body: 'Winner of one of Ohio’s premier women’s amateur golf championships.' },
+];
+
+// Her text for the home page and the About page
+export const homeIntro = 'With eight years of coaching experience and over 6,200 lessons taught, Frederique brings a personalized approach to helping golfers of all abilities reach their full potential. A former Division I college golfer and Ohio State Amateur Champion, she also brings eight years of professional playing experience to her instruction.';
+export const about = {
+  intro: 'With eight years of coaching experience and over 6,200 lessons taught, Frederique Bruell helps golfers of all abilities develop confidence, consistency, and a deeper understanding of their game. Her personalized approach is built around how you move, how you learn, and your goals.',
+  story: [
+    'A former Division I college, Ohio State Amateur Champion, and professional golfer, Frederique brings championship-level experience to an approachable, student-centered coaching philosophy.',
+    'Frederique’s teaching philosophy centers on sound fundamentals, efficient and repeatable movement patterns, and instruction tailored to each golfer’s individual needs. She draws on her extensive competitive background, including eight years of professional golf, to help students develop lasting consistency, confidence, and the ability to transfer their skills from practice to the golf course.',
+  ],
+  approach: {
+    lead: 'Every golfer moves, feels, and learns differently.',
+    body: 'Through sensory and visual feedback, Frederique creates a personalized blueprint tailored to your body, learning style, and goals to build efficient and repeatable movement patterns that last.',
+  },
+};
 
 export const principles = [
   { title: 'Individualized', body: 'Cues, drills, and explanations adapted to how you move and learn.' },
@@ -14,13 +40,16 @@ export const principles = [
   { title: 'Confident', body: 'Self-belief that grows alongside technique.' },
 ];
 
-export const programs = [
-  { id: 'private', photo: 'armDrill' as PhotoName, name: 'Private Instruction', blurb: 'One-on-one, built around your goals', who: 'Golfers of any age or level who want one-on-one attention.', work: 'Swing mechanics, ball striking, short game, and course management.', desc: 'One-on-one coaching shaped entirely around you: how you move, how you learn, and what you want from the game.' },
-  { id: 'beginner', photo: 'gripHelp' as PhotoName, name: 'Beginner Development', blurb: 'Strong foundations, no intimidation', who: 'Children, teens, and adults new to golf.', work: 'Grip, setup, fundamentals, and the confidence to get on the course.', desc: 'A welcoming start with clear explanations and strong foundations, plus a plan for what comes after the first lessons.' },
-  { id: 'juniors', photo: 'extensionDrill' as PhotoName, name: 'Competitive Juniors', blurb: 'School teams and tournaments', who: 'Junior athletes preparing for school golf and tournaments.', work: 'Technique, consistency under pressure, course management, and long-term development.', desc: 'Structured player development for serious junior golfers and their families, from high school team tryouts to tournament play.' },
-  { id: 'adults', photo: 'filmingSwing' as PhotoName, name: 'Competitive Adults', blurb: 'Efficiency, consistency, performance', who: 'Experienced golfers in tournaments and club competitions.', work: 'Swing efficiency, repeatability, dispersion, and competitive preparation.', desc: 'Advanced instruction for adult competitors who want reliable mechanics that hold up when it counts.' },
-  { id: 'women', photo: 'armConnection' as PhotoName, name: "Women's Golf", italic: true, blurb: 'Clinics for every skill level', who: 'Women of every age and skill level.', work: 'Skills, confidence, and comfort in social, competitive, and corporate golf.', desc: 'Private lessons and group clinics in a supportive setting, with a community of women who play.' },
-  { id: 'group', photo: 'setupHelp' as PhotoName, name: 'Group Instruction', blurb: 'Friends, family, and teammates', who: 'Friends, families, teams, and workplaces.', work: 'Fundamentals and shared practice in a small-group format.', desc: 'Learn alongside people you know, with instruction still adapted to each person in the group.' },
+// The name of the event choice, shared by the home page, its links and the contact form
+export const EVENTS = 'Group / Corporate Events';
+
+// `type` is the matching choice on the contact form
+export const programs: { id: string; photo: PhotoName; position?: string; name: string; type: string; italic?: boolean; blurb: string; who: string }[] = [
+  { id: 'private', photo: 'armConnection', position: '50% 28%', name: 'Private Instruction', type: 'Private Instruction', blurb: 'One-on-one, built around your goals', who: 'Golfers of any age or level who want one-on-one attention.' },
+  { id: 'beginner', photo: 'gripHelp', position: '50% 25%', name: 'Beginner Development', type: 'Beginner Development', blurb: 'Strong foundations, no intimidation', who: 'Children, teens, and adults new to golf.' },
+  { id: 'juniors', photo: 'extensionDrill', position: '50% 20%', name: 'Juniors', type: 'Juniors', blurb: 'From first swings to school teams', who: 'Young golfers, from first swings to school teams.' },
+  { id: 'women', photo: 'armDrill', position: '30% 30%', name: "Women's Golf", type: "Women's Clinics", italic: true, blurb: 'Clinics for every skill level', who: 'Women of every age and skill level.' },
+  { id: 'group', photo: 'setupHelp', position: '50% 40%', name: 'Group Instruction', type: EVENTS, blurb: 'Friends, families, teams, and corporate', who: 'Friends, families, teams, and corporate.' },
 ];
 
 // SAMPLE events — replace with Frederique's schedule
@@ -58,19 +87,31 @@ export const insights = [
   { cat: "Women's golf", title: 'Your first corporate golf outing', meta: 'ARTICLE · 4 MIN' },
 ];
 
-export const msQuote = "With MS, I couldn't feel the moves other coaches described. I nearly quit. Frederique found another way in.";
-export const lessonTypes = ['Private Instruction', 'Beginner', 'Competitive Junior', 'Competitive Adult', "Women's Clinics", 'Group'];
+// Student testimonials from Frederique's own sheet, word for word. `highlight` is a phrase from the text that opens the longer quotes
+export const testimonials = [
+  { name: 'Alexandra M.', text: 'With MS, I couldn’t feel the moves other coaches described. I nearly quit. Frederique kept trying new ways to explain movements until they finally worked for my body.', highlight: 'Frederique kept trying new ways to explain movements until they finally worked for my body.' },
+  { name: 'Nick B.', text: 'Frederique isn’t just the golf coach you want—she’s the coach you need. Over the past year and a half, she has helped me better understand my golf swing, improve how I move, and become a more efficient player. With a focus on tightening my dispersion and creating more repeatable movement, I’ve gone from an 8 handicap to a +2. Just as importantly, we achieved pain-free golf and continued building from there. Frederique genuinely invests in her players and their improvement, and her level of care is second to none.', highlight: 'I’ve gone from an 8 handicap to a +2.' },
+  { name: 'John S.', text: 'When I met Frederique, I asked her if she would feel comfortable taking me on as a student. I am a 70 y/o, self taught, left-handed male golfer that has been playing for over 50 years. My golf game was a patchwork of swing thoughts and techniques to account for the reduced mobility that comes with age. The golf swing was as expected, inconsistent and unpredictable. My concern with asking her was whether she felt comfortable adjusting her teaching techniques to my left-handed old man’s game. After six months, I couldn’t be more pleased with my swing and results on the golf course. Frederique’s pleasant personality, understanding of the game and willingness to work with me to find solutions with my age-related physical limitations makes lessons enjoyable and has added yardage and consistency throughout the golf bag. And we’re not done yet!', highlight: 'I couldn’t be more pleased with my swing and results on the golf course.' },
+  { name: 'Chris C.', text: 'Frederique was very fast in responding to messages. She was very clear and direct during our lesson, which was perfect. Being direct and clear sets up realistic expectations. She’s very knowledgeable and patient, she has the tools and equipment needed to be an effective instructor. I have already scheduled more lessons with her and am looking forward to learning from her.', highlight: 'She was very clear and direct during our lesson, which was perfect.' },
+  { name: 'DuBois J.', text: 'I started working with Frederique online, immediately I saw an instant change in my swing path. I decided to take my lessons to another level. I flew to Orlando and booked four power lessons. I can truly say Frederique cares about her students, I would definitely recommend her services to anyone who is serious about golf….', highlight: 'immediately I saw an instant change in my swing path.' },
+  { name: 'Thomas M.', text: 'Frederique did a superb job in diagnosing my swing and helping me correct the flaws with my long irons. We’ll definitely be back for more lessons the next time I’m visiting the area.', highlight: 'Frederique did a superb job in diagnosing my swing' },
+  { name: 'Mark S.', text: 'Such a great 1st lesson that I’ve decided on a package. A great help. Clear instructions, so that the things you need to work on are understandable to you. Great videos and feedback to see the positive changes that you are making.', highlight: 'Clear instructions, so that the things you need to work on are understandable to you.' },
+];
+export const msQuote = testimonials[0].text;
+export const lessonTypes = ['Private Instruction', 'Beginner Development', 'Juniors', "Women's Clinics", EVENTS];
 
 // The launch site
 export const nav = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
+  { label: 'Testimonials', href: '/testimonials' },
   { label: 'Contact', href: '/contact' },
 ];
 
 // Everything else stays reachable from one menu so Frederique can look around.
 // Set to false on launch day: the menu disappears, the pages stay in the project.
 export const SHOW_FUTURE_PAGES = true;
+// The Insights page (/insights) is saved for a later version and is not linked from anywhere yet.
 export const futurePages = [
   { heading: 'Home page designs', links: [
     { label: 'Design A', note: 'Light and classic', href: '/home-a' },
@@ -78,22 +119,13 @@ export const futurePages = [
     { label: 'Design C', note: 'Garnet and elegant', href: '/home-c' },
   ] },
   { heading: 'Pages to add later', links: [
-    { label: 'Coaching', note: 'Every program in detail', href: '/coaching' },
     { label: "Women's Clinics", note: 'Clinic dates and sign-up', href: '/womens-clinics' },
     { label: 'Students', note: 'Success stories', href: '/students' },
-    { label: 'Insights', note: 'Drills and videos', href: '/insights' },
   ] },
 ];
 
-// Frederique's teaching philosophy, word for word. Lead and body together are the full text
+// Frederique's teaching philosophy, word for word (her December 23 version). Lead and body together are the full text
 export const philosophy = {
-  lead: 'My teaching philosophy is centered on making the golf swing simple, efficient, and repeatable.',
-  body: 'I tailor each improvement plan to the student’s physical strengths and limitations, goals, and realistic practice schedule. By minimizing unnecessary clubface rotation and improving low-point and face control, I help golfers develop predictable movement patterns they can quickly self-diagnose and self-correct. I preach quality over quantity—players should not need to hit thousands of range balls to maintain their level of play.',
+  lead: 'I tailor each player’s blueprint to the individual golfer’s physical strengths, limitations, goals, and available practice time.',
+  body: 'My focus is on developing efficient, repeatable movement patterns that empower golfers to identify and correct their own tendencies. I emphasize quality over quantity, helping players achieve lasting consistency without spending countless hours on the practice range.',
 };
-
-// Captions explain the three things her philosophy names. Draft wording for Frederique to check
-export const method = [
-  { id: 'rotation', title: 'Less clubface rotation', body: 'A face that stays square to the arc needs less timing to get back to the ball.' },
-  { id: 'lowpoint', title: 'Low-point control', body: 'The swing bottoms out just ahead of the ball, so an iron meets ball first, then turf.' },
-  { id: 'face', title: 'Face control', body: 'Where the face points at impact sets most of the starting direction.' },
-] as const;

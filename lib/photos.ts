@@ -9,6 +9,13 @@ export const photos = {
   swing1: { src: '/photos/swing-1.jpg', alt: 'Frederique demonstrates a swing with her lead arm parallel to the ground' },
   swing2: { src: '/photos/swing-2.jpg', alt: 'Frederique demonstrates a swing with the shaft parallel to the ground' },
   swing3: { src: '/photos/swing-3.jpg', alt: 'Frederique demonstrates the follow-through with both arms extended' },
+  simulator: { src: '/photos/simulator.jpg', alt: 'Frederique helps a golfer hold the finish of a swing in an indoor simulator' },
+  juniorGroup: { src: '/photos/junior-group.jpg', alt: 'Frederique with four junior golfers on the course' },
+  juniorExtension: { src: '/photos/junior-extension.jpg', alt: 'Frederique guides a junior golfer through arm extension with a club' },
+  // The same photos with their own grass, trees and sky continued to the left, so they can fill a wide screen
+  videoReviewWide: { src: '/photos/video-review-wide.jpg', alt: 'Frederique goes over a swing on a tablet with a student' },
+  armConnectionWide: { src: '/photos/arm-connection-wide.jpg', alt: "Frederique checks a student's arm position during a drill" },
+  filmingSwingWide: { src: '/photos/filming-swing-wide.jpg', alt: "Frederique films a student's swing on a tablet from down the line" },
 } as const;
 
 export type PhotoName = keyof typeof photos;

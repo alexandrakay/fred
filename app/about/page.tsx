@@ -1,60 +1,37 @@
-import Link from 'next/link';
 import { pageMeta } from '@/lib/seo';
-import Reveal from '@/components/Reveal';
-import Photo from '@/components/Photo';
-import { principles } from '@/lib/content';
+import Cinema from '@/components/Cinema';
+import Finale from '@/components/Finale';
+import Row from '@/components/Row';
+import PhotoBanner from '@/components/PhotoBanner';
+import { about, highlights } from '@/lib/content';
 
-export const metadata = pageMeta({ title: 'About Frederique Bruell', description: "Former Elon University Division I captain and 2008 Women's Ohio State Amateur Champion, now coaching golfers in Melbourne, FL.", path: '/about' });
-
-// Draft timeline: dates and wording to confirm with Frederique
-const career = [
-  { when: 'Elon University', what: 'Division I collegiate golf, and captain of the women\'s team.' },
-  { when: '2008', what: 'Won the Women\'s Ohio State Amateur Championship.' },
-  { when: '8 years', what: 'Competed as a professional golfer.' },
-  { when: 'Coaching', what: 'Private and group instruction for juniors, adults, competitors, and women at every level.' },
-  { when: 'Today', what: 'Continued training and development with Sean Foley.' },
-];
+export const metadata = pageMeta({ title: 'About Frederique Bruell', description: 'Frederique Bruell has taught over 6,200 golf lessons in eight years of coaching, with instruction built around how you move and how you learn.', path: '/about' });
 
 export default function About() {
   return (
     <>
-      <section className="wrap split" style={{ paddingTop: 40 }}>
-        <Reveal style={{ display: 'flex', flexDirection: 'column', gap: 28, paddingBottom: 12 }}>
-          <span className="eyebrow">About Frederique</span>
-          <h1 className="h1">A competitor who coaches <span className="script hl hl-script">the person.</span></h1>
-          <p className="lead">Frederique Bruell played Division I golf, won a state amateur title, and spent eight years competing professionally. Now she teaches golfers across Brevard and Seminole Counties, starting every lesson with how you move and what you want from the game.</p>
-        </Reveal>
-        <Reveal delay={120}><Photo name="armConnection" hero sizes="(max-width:900px) 100vw, 58vw" position="50% 35%" style={{ height: 'min(76vh,720px)' }} /></Reveal>
-      </section>
+      <Cinema photo="armConnectionWide" position="88% 30%">
+        <h1 className="h1">Dedicated to Coaching.<br />Shaped by Competition.</h1>
+        <p className="lead">{about.intro}</p>
+      </Cinema>
 
-      <section className="wrap section label-col">
-        <span className="eyebrow" style={{ paddingTop: 6 }}>Career</span>
-        <ol className="timeline">
-          {career.map((c, i) => (
-            <Reveal as="li" key={c.when} delay={i * 80}>
-              <span className="serif when">{c.when}</span>
-              <span className="what">{c.what}</span>
-            </Reveal>
-          ))}
-        </ol>
-      </section>
+      <Row photo="gripHelp" position="60% 30%">
+        <h2 className="h2">{about.approach.lead}</h2>
+        <p className="lead">{about.approach.body}</p>
+      </Row>
+      <Row photo="swing3" position="60% 20%" flip>
+        <h2 className="h2">Her story</h2>
+        {about.story.map(p => <p key={p} className="lead">{p}</p>)}
+      </Row>
 
-      <section className="wrap section label-col">
-        <span className="eyebrow" style={{ paddingTop: 14 }}>How I teach</span>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 56 }}>
-          <Reveal as="p" className="statement">Not every golfer feels a move the same way. I work out which cue fits <em>your</em> body, then build an efficient swing you can repeat for years.</Reveal>
-          <Reveal delay={120} className="auto-grid">
-            {principles.map(p => <div key={p.title}><h3 style={{ margin: '0 0 8px', fontSize: 17, fontWeight: 600, color: 'var(--head)' }}>{p.title}</h3><p style={{ margin: 0, fontSize: 15, lineHeight: 1.65, color: 'var(--muted)' }}>{p.body}</p></div>)}
-          </Reveal>
+      <section className="glow">
+        <div className="wrap record">
+          <div className="record-head"><h2 className="h2">Career highlights</h2></div>
+          <ul>{highlights.map(h => <li key={h.title}><h3>{h.title}</h3><p>{h.body}</p></li>)}</ul>
         </div>
       </section>
-
-      <section className="section" style={{ margin: '160px var(--pad) 0' }}>
-        <div className="cta-band">
-          <h2 className="serif" style={{ margin: 0, fontWeight: 500, fontSize: 'clamp(44px,5vw,76px)', lineHeight: 1 }}>Start with a <span className="script" style={{ color: 'var(--accent-soft)', fontSize: '1.2em' }}>conversation.</span></h2>
-          <div style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}><Link href="/contact" className="btn light">Book a Lesson</Link><Link href="/#coaching" style={{ fontWeight: 600 }}>See coaching programs</Link></div>
-        </div>
-      </section>
+      <PhotoBanner />
+      <Finale>Start with a <span className="script">conversation.</span></Finale>
     </>
   );
 }
