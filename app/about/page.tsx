@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { pageMeta } from '@/lib/seo';
+import Cinema from '@/components/Cinema';
+import Lit from '@/components/Lit';
 import Reveal from '@/components/Reveal';
 import Photo from '@/components/Photo';
 import { about, philosophy } from '@/lib/content';
@@ -9,13 +11,10 @@ export const metadata = pageMeta({ title: 'About Frederique Bruell', description
 export default function About() {
   return (
     <>
-      <section className="cinema">
-        <Photo name="armConnection" hero sizes="(max-width:900px) 100vw, 64vw" position="50% 27%" />
-        <div className="wrap copy">
-          <h1 className="h1">Dedicated to Coaching.<br />Shaped by Competition.</h1>
-          <p className="lead">{about.intro}</p>
-        </div>
-      </section>
+      <Cinema photo="armConnection" position="50% 22%">
+        <h1 className="h1">Dedicated to Coaching.<br /><span className="soft">Shaped by Competition.</span></h1>
+        <p className="lead">{about.intro}</p>
+      </Cinema>
 
       <section className="wrap section collage">
         <Reveal><Photo name="gripHelp" sizes="(max-width:900px) 60vw, 38vw" position="60% 20%" /></Reveal>
@@ -26,29 +25,35 @@ export default function About() {
         </div>
       </section>
 
-      <section className="garnet-band">
-        <Photo name="swing3" sizes="(max-width:900px) 100vw, 50vw" position="60% 30%" />
-        <div className="copy">
-          <h2 className="h2">Her story</h2>
-          {about.story.map(p => <p key={p} className="lead">{p}</p>)}
+      <section className="wrap section">
+        <Reveal className="ember flip">
+          <Photo name="swing3" sizes="(max-width:900px) 100vw, 50vw" position="60% 30%" />
+          <div className="copy">
+            <h2 className="h2">Her story</h2>
+            {about.story.map(p => <p key={p} className="lead">{p}</p>)}
+          </div>
+        </Reveal>
+      </section>
+
+      <section className="wrap section">
+        <blockquote className="rim words">
+          <Lit className="h2">{'“' + philosophy.lead}</Lit>
+          <p className="lead">{philosophy.body}”</p>
+          <span className="script">Frederique</span>
+        </blockquote>
+      </section>
+
+      <section className="wrap section">
+        <div className="sequence" tabIndex={0} role="group" aria-label="Photos from lessons">
+          {([['extensionDrill', '50% 20%'], ['filmingSwing', '50% 45%'], ['armDrill', '50% 30%']] as const).map(([name, position], i) => <Reveal key={name} delay={i * 120}><Photo name={name} position={position} sizes="(max-width:700px) 78vw, 33vw" style={{ aspectRatio: '5/6' }} /></Reveal>)}
         </div>
       </section>
 
       <section className="wrap section">
-        <Reveal as="blockquote" className="trim words">
-          <p className="h2">“{philosophy.lead}</p>
-          <p className="lead">{philosophy.body}”</p>
-          <span className="script">Frederique</span>
-        </Reveal>
-      </section>
-
-      <section className="section sequence" tabIndex={0} role="group" aria-label="Photos from lessons">
-        {([['extensionDrill', '50% 20%'], ['filmingSwing', '50% 45%'], ['armDrill', '50% 30%']] as const).map(([name, position], i) => <Reveal key={name} delay={i * 120}><Photo name={name} position={position} sizes="(max-width:700px) 78vw, 33vw" style={{ aspectRatio: '5/6' }} /></Reveal>)}
-      </section>
-
-      <section className="wrap section closing">
-        <h2 className="h2">Start with a <span className="script" style={{ fontSize: '1.2em' }}>conversation.</span></h2>
-        <Link href="/contact" className="btn">Book a Lesson</Link>
+        <div className="finale">
+          <h2 className="h2">Start with a <span className="script">conversation.</span></h2>
+          <Link href="/contact" className="btn">Book a Lesson</Link>
+        </div>
       </section>
     </>
   );

@@ -17,9 +17,17 @@ export default function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [future, setFuture] = useState(false);
+  const [top, setTop] = useState(true);
   const menu = useRef<HTMLDivElement>(null);
   const onFuture = futurePages.some(g => g.links.some(l => l.href === path));
 
+  // The header is see-through while it sits on a page's opening photo
+  useEffect(() => {
+    const onScroll = () => setTop(window.scrollY < 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   useEffect(() => { setOpen(false); setFuture(false); }, [path]);
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -32,7 +40,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="header">
+      <header className="header" data-top={top}>
         <Link href="/" className="logo"><span className="script">Frederique</span><small>BRUELL GOLF</small></Link>
         <nav className="nav" aria-label="Main">
           {nav.map(n => <Link key={n.href} href={n.href} className={path === n.href ? 'active' : ''}>{n.label}</Link>)}
