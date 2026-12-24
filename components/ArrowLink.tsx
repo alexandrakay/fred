@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-// Text link with an arrow passing out of a ring; the arrow slides on hover
+// Text link with an arrow passing out of a burgundy ring; the arrow slides on hover
 export default function ArrowLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link href={href} className="arrow-link">

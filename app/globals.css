@@ -94,13 +94,17 @@ body:not(:has(.design-light)) .photo img{filter:saturate(.82) contrast(1.05) bri
 .actions .link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .title{margin-bottom:clamp(36px,4vw,64px)}
 
-.cinema{position:relative;min-height:min(88svh,860px);display:grid;align-items:center;overflow:hidden}
-.cinema .photo{position:absolute;inset:0 0 0 36%;background:none}
-.cinema .photo::after,.cinema .photo::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--ground),transparent 46%)}
-.cinema .photo::before{background:linear-gradient(0deg,var(--ground),transparent 26%)}
-.cinema .copy{position:relative;z-index:1;padding-block:56px}
+.cinema{position:relative;min-height:max(620px,min(100svh,1080px));margin-top:-92px;display:grid;align-items:center;overflow:hidden}
+.cinema .photo{position:absolute;inset:0;background:none}
+.cinema .photo::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--ground) 1%,transparent 34%),linear-gradient(180deg,rgba(12,11,13,.62),transparent 24%),linear-gradient(90deg,rgba(12,11,13,.9),rgba(12,11,13,.72) 34%,transparent 68%)}
+body .cinema .photo img{filter:saturate(.7) contrast(1.06) brightness(.84)}
+/* The sunny photos are toned down to sit in the dark page */
+body:not(:has(.design-light)) :is(.approach,.banner) .photo img{filter:saturate(.72) contrast(1.04) brightness(.8)}
+.cinema .copy{position:relative;z-index:1;padding-block:130px 70px}
 .cinema .h1{max-width:7.6em;font-size:clamp(48px,5.8vw,96px)}
 .cinema .lead{max-width:30em;margin-top:28px;color:var(--ink)}
+body:has(.cinema) .header{transition:background .4s,border-color .4s}
+body:has(.cinema) .header[data-top=true]{background:transparent;border-color:transparent;backdrop-filter:none}
 
 .lit{margin:0}
 @supports (animation-timeline:view()){
@@ -109,17 +113,23 @@ body:not(:has(.design-light)) .photo img{filter:saturate(.82) contrast(1.05) bri
 }
 @keyframes lit{from{color:color-mix(in srgb,var(--head) 20%,transparent)}to{color:var(--head)}}
 
-/* The light stretch: a soft warm tone that never changes. A photo always lies across its top edge, half on black, so the eye is carried over */
-.light{--over:clamp(90px,15vw,240px);--ground:#ded9d1;--head:#141215;--ink:#141215;--muted:#47444a;--line:rgba(20,18,21,.22);--script-ink:#5c0a20;--accent-line:#5c0a20;background:var(--ground);color:var(--ink);margin-top:calc(var(--over) + clamp(80px,9vw,140px))}
-.light>.duo:first-child{align-items:end;padding-top:0}
-.light>.duo:first-child>:first-child{margin-top:calc(var(--over) * -1)}
-/* About: the photo of the row above hangs down into the light */
-.duo:has(+ .light){position:relative;z-index:1;align-items:start;padding-bottom:0;margin-bottom:-160px}
-.duo + .light{margin-top:0;padding-top:200px}
+/* Dark burgundy light behind some sections. Every glow ends inside its section, so no edges show */
+.approach{background:radial-gradient(closest-side,rgba(88,6,30,.62),rgba(54,0,15,.3) 55%,transparent) 0 50%/90% 100% no-repeat;margin-top:clamp(60px,7vw,110px);padding-block:clamp(40px,5vw,80px)}
+.glow{background:radial-gradient(closest-side,rgba(88,6,30,.5),rgba(54,0,15,.24) 55%,transparent) 120% 40%/90% 90% no-repeat}
+
+/* One large picture with the words in its dark side */
+.scene{position:relative;display:grid;align-items:center;min-height:min(92svh,920px);overflow:hidden}
+.scene .photo{position:absolute;inset:0 0 0 40%;background:none}
+.scene .photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--ground),transparent 34%),linear-gradient(0deg,var(--ground),transparent 22%),linear-gradient(180deg,var(--ground),transparent 22%)}
+.scene-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:26px}
+.scene-copy .h2{max-width:8em}
+.scene-copy .lead{max-width:27em}
 
 .arrow-link{display:inline-flex;align-items:center;gap:16px;width:max-content;max-width:100%;font-size:17px;font-weight:600;color:var(--head)}
 .arrow-link>span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .arrow-link svg{flex:none;overflow:visible;color:var(--accent-line)}
+.arrow-link circle{fill:#4a0417;stroke:#7a1a35;transition:fill .35s}
+.arrow-link:hover circle{fill:#6a0a26}
 .arrow-link path{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .arrow-link:hover{opacity:1}
 .arrow-link:hover path{transform:translateX(8px)}
@@ -165,19 +175,19 @@ body:not(:has(.design-light)) .photo img{filter:saturate(.82) contrast(1.05) bri
 .record h3{margin:0;font-family:var(--font-serif),serif;font-weight:500;font-size:clamp(27px,2.2vw,34px);line-height:1.1}
 .record p{margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
 
-.voices{padding-block:clamp(56px,7vw,110px)}
-.voices-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
-.voices-head>div{display:flex;gap:12px}
-.voices-track{--card:min(600px,100vw - var(--pad)*2);list-style:none;display:flex;gap:20px;margin:clamp(32px,3.4vw,52px) 0 40px;padding:0 var(--pad);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);cursor:grab}
-.voices-track::-webkit-scrollbar{display:none}
-.voices-track:active{cursor:grabbing;user-select:none}
-.voices-track li{flex:0 0 var(--card);display:flex;scroll-snap-align:start}
-.voices-track .voice{flex:1}
-.voices-track li[data-on=true] .voice{--head:var(--white);--script-ink:var(--accent-soft);--line:var(--garnet-bright);background:var(--garnet-bright)}
-.ring{width:48px;height:48px;padding:0;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:none;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
-.ring:hover{background:var(--ink);color:var(--ground)}
+.voices{padding-block:clamp(100px,12vw,190px);background:radial-gradient(closest-side,rgba(88,6,30,.72),rgba(54,0,15,.4) 50%,transparent) 50% 50%/130% 100% no-repeat}
+.voices .arrow-link{margin-top:clamp(40px,4vw,60px)}
+.voices-stage{display:grid;align-items:center;margin-block:clamp(28px,3vw,44px) clamp(44px,5vw,76px)}
+.voices-stage blockquote{grid-area:1/1;margin:0;max-width:22em;font-family:var(--font-serif),serif;font-weight:500;font-size:clamp(30px,4vw,62px);line-height:1.12;letter-spacing:-.01em;color:var(--head);opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .35s,transform .35s,visibility .35s}
+.voices-stage blockquote[data-long=true]{max-width:33em;font-size:clamp(25px,2.7vw,42px);line-height:1.2}
+.voices-stage blockquote[data-on=true]{opacity:1;visibility:visible;transform:none;transition:opacity .8s .25s,transform .8s .25s cubic-bezier(.2,.7,.2,1),visibility 0s .25s}
+.voices-names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.voices-names button{position:relative;padding:20px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:16px;font-weight:500;text-align:left;color:var(--muted);cursor:pointer;transition:color .3s}
+.voices-names button::before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:var(--accent-soft);transform:scaleX(0);transform-origin:0;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.voices-names button:hover,.voices-names button[aria-pressed=true]{color:var(--head)}
+.voices-names button[aria-pressed=true]::before{transform:none}
 
-.finale{display:flex;flex-direction:column;align-items:center;gap:40px;text-align:center;padding:clamp(100px,11vw,170px) 24px clamp(60px,7vw,110px)}
+.finale{background:radial-gradient(closest-side,rgba(88,6,30,.6),rgba(54,0,15,.28) 55%,transparent) 50% 50%/110% 100% no-repeat;display:flex;flex-direction:column;align-items:center;gap:40px;text-align:center;padding:clamp(100px,11vw,170px) 24px clamp(60px,7vw,110px)}
 .finale .h2{font-size:clamp(46px,6.4vw,104px)}
 .finale .script{font-size:1.2em}
 
@@ -192,14 +202,14 @@ body:not(:has(.design-light)) .photo img{filter:saturate(.82) contrast(1.05) bri
 .banner-btn:hover{background:var(--accent-soft);color:var(--black)}
 @keyframes drift{to{transform:translateX(-50%)}}
 
-.voice{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:clamp(26px,3vw,44px);border:1px solid var(--line);border-radius:4px;transition:background .5s,border-color .5s}
-.voice blockquote{margin:0;font-family:var(--font-serif),serif;font-weight:500;font-size:clamp(22px,1.75vw,26px);line-height:1.34;color:var(--head);transition:color .5s}
-.voices .voice[data-short=true] blockquote{font-size:clamp(26px,2.3vw,34px);line-height:1.24}
-.voice em{font-style:normal;color:var(--script-ink);transition:color .5s}
-.voice figcaption{font-size:16px;font-weight:600;color:var(--head);transition:color .5s}
-/* Testimonials page: columns let long and short quotes pack without gaps */
-.wall{columns:2;column-gap:24px}
-.wall>*{break-inside:avoid;margin-bottom:24px}
+.wall{display:grid;gap:clamp(90px,11vw,180px);padding-block:clamp(70px,8vw,130px) clamp(40px,5vw,80px)}
+.wall>:nth-child(3n+1){background:radial-gradient(closest-side,rgba(88,6,30,.55),rgba(54,0,15,.26) 55%,transparent) 50% 50%/100% 100% no-repeat}
+.voice{margin:0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:18px 40px;padding-block:clamp(20px,3vw,50px)}
+.voice figcaption{padding-top:.7em;font-size:16px;font-weight:500;color:var(--accent-soft)}
+.voice blockquote,.voice p{margin:0}
+.voice-lead{max-width:19em;font-family:var(--font-serif),serif;font-weight:500;font-size:clamp(30px,3.7vw,56px);line-height:1.12;letter-spacing:-.01em;color:var(--head)}
+.voice-full{max-width:40em;font-size:18px;line-height:1.7;color:var(--muted)}
+.voice-lead+.voice-full{margin-top:30px}
 
 .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:36px 56px;align-items:start}
 /* Beside everything on desktop; on phones it comes right after the introduction */
@@ -208,31 +218,32 @@ body:not(:has(.design-light)) .photo img{filter:saturate(.82) contrast(1.05) bri
 .contact-quote blockquote{margin:0;max-width:22em;font-family:var(--font-serif),serif;font-weight:500;font-size:clamp(25px,2vw,31px);line-height:1.25;color:var(--head)}
 .contact-quote figcaption{margin-top:16px;font-size:16px;font-weight:500;color:var(--accent-soft)}
 .form-card{padding:clamp(22px,3.4vw,44px);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);background:var(--paper)}
+.contact-grid{background:radial-gradient(closest-side,rgba(88,6,30,.5),rgba(54,0,15,.24) 55%,transparent) -30% 100%/90% 80% no-repeat}
 .form-card .field{gap:8px;font-size:15px}
 .form-card .field :is(input,textarea,select){width:100%;min-height:52px;padding:13px 16px;border:1px solid rgba(255,255,255,.12);border-radius:2px;background:var(--sand);transition:border-color .2s,box-shadow .2s}
 .form-card .field :is(input,textarea,select):focus{border-color:var(--accent-soft);box-shadow:0 0 0 4px rgba(217,205,184,.14)}
 .form-card .field small{font-size:15px;font-weight:400;color:var(--muted)}
 .choice{min-height:44px;padding:10px 18px;border:1px solid rgba(255,255,255,.16);border-radius:99px;background:transparent;color:var(--head);font-size:15px;font-weight:500;cursor:pointer}
-.choice[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--on-btn)}
+.choice[aria-pressed=true]{background:#4a0417;border-color:#7a1a35}
 .details{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;margin:0;font-size:16px;line-height:1.55;color:var(--muted)}
 .details dt{font-weight:600;color:var(--head)}
 .details dd{margin:4px 0 0}
 .details a{text-decoration:underline;text-underline-offset:4px}
 
 @media (max-width:900px){
-  .wall{columns:1}
-  .voices-track{--card:calc(100vw - var(--pad)*2 - 26px);gap:14px}
-  .cinema{min-height:0;display:block}
-  .cinema .photo{position:relative;inset:auto;aspect-ratio:1/1.08}
-  .cinema .photo::after{background:none}
-  .cinema .photo::before{background:linear-gradient(0deg,var(--ground),transparent 40%)}
-  .cinema .copy{margin-top:-84px;padding-block:0}
+  .cinema{min-height:0}
+  .cinema .photo{inset:0 0 auto;height:min(600px,100%)}
+  .cinema .photo::after{background:linear-gradient(0deg,var(--ground) 4%,rgba(12,11,13,.7) 34%,transparent 58%),linear-gradient(180deg,rgba(12,11,13,.6),transparent 20%)}
+  .cinema .copy{padding-block:350px 40px}
+  .scene{display:block;min-height:0}
+  .scene .photo{position:relative;inset:auto;aspect-ratio:1/1.1}
+  .scene .photo::after{background:linear-gradient(0deg,var(--ground),transparent 34%),linear-gradient(180deg,var(--ground),transparent 20%)}
+  .scene-copy{margin-top:-30px;padding-bottom:80px}
+  .voices-names{grid-template-columns:1fr 1fr;gap:0 20px}
+  .voice{grid-template-columns:minmax(0,1fr)}
   .cinema .h1{max-width:none;font-size:clamp(38px,11vw,76px)}
   .creed,.duo,.record,.coaching,.contact-grid{grid-template-columns:minmax(0,1fr)}
   .duo.flip>:first-child{order:0}
-  .duo:has(+ .light)>:first-child{order:1}
-  .duo:has(+ .light){margin-bottom:-120px}
-  .duo + .light{padding-top:160px}
   .coaching-photo{display:none}
   .coaching li a,.coaching li[data-on=true] a{opacity:1}
   .coaching li .photo{display:block;aspect-ratio:4/3;margin-top:22px}
@@ -357,5 +368,5 @@ body:not(:has(.design-light)) .photo img{filter:saturate(.82) contrast(1.05) bri
 
 @media (prefers-reduced-motion:reduce){
   .lit span,.fig-wrap .strobe line,.reveal .trace,.hero-photo,.hero-photo img,.rotator-word,.dialog[open],.dialog[open]::backdrop,.play.pulse{animation:none!important}
-  .uncover .photo,.uncover .photo img,.coaching li a,.coaching-photo>div,.coaching-photo>div[data-on=true],.voice,.voice *,.arrow-link path,.header,.mobile-menu,.mobile-menu nav a,.card-link .ph,.row{transition:none}
+  .uncover .photo,.uncover .photo img,.coaching li a,.coaching-photo>div,.coaching-photo>div[data-on=true],.voices-stage blockquote,.voices-names button,.voices-names button::before,.arrow-link circle,.arrow-link path,.header,.mobile-menu,.mobile-menu nav a,.card-link .ph,.row{transition:none}
 }

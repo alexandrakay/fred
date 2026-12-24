@@ -9,6 +9,7 @@ import PhotoBanner from '@/components/PhotoBanner';
 import Reveal from '@/components/Reveal';
 import RotatingWord from '@/components/RotatingWord';
 import Row from '@/components/Row';
+import Scene from '@/components/Scene';
 import Voices from '@/components/Voices';
 import { EVENTS, about, homeIntro, philosophy } from '@/lib/content';
 
@@ -18,7 +19,7 @@ export const metadata = pageMeta({ title: 'Golf Lessons in Melbourne, FL', descr
 export default function Home() {
   return (
     <>
-      <Cinema photo="videoReview" position="50% 27%">
+      <Cinema photo="videoReviewWide" position="80% 30%">
         <h1 className="h1">Better golf starts with understanding<br /><RotatingWord className="script" style={{ fontSize: '1.15em', lineHeight: 1.1 }} /></h1>
         <p className="lead">{homeIntro}</p>
         <div className="actions"><Link href="/contact" className="btn">Book a Lesson</Link><a href="#coaching" className="link">See coaching</a></div>
@@ -37,19 +38,21 @@ export default function Home() {
         <CoachingList />
       </section>
 
-      <div className="light">
+      <section className="approach">
         <Row photo="juniorExtension" position="50% 58%">
           <h2 className="h2">{about.approach.lead}</h2>
           <p className="lead">{about.approach.body}</p>
           <ArrowLink href="/about">Meet Frederique</ArrowLink>
         </Row>
-        <Voices />
-        <Row photo="simulator" position="50% 62%" flip>
-          <h2 className="h2">Group &amp; corporate events</h2>
-          <p className="lead">Planning golf for friends, family, a team, or your company? Tell Frederique how many people and when.</p>
-          <ArrowLink href={'/contact?type=' + encodeURIComponent(EVENTS)}>Plan an event</ArrowLink>
-        </Row>
-      </div>
+      </section>
+
+      <Voices />
+
+      <Scene photo="simulator" position="50% 62%">
+        <h2 className="h2">Group &amp; corporate events</h2>
+        <p className="lead">Planning golf for friends, family, a team, or your company? Tell Frederique how many people and when.</p>
+        <ArrowLink href={'/contact?type=' + encodeURIComponent(EVENTS)}>Plan an event</ArrowLink>
+      </Scene>
       <PhotoBanner />
       <Finale>Let's build your <span className="script">better game.</span></Finale>
     </>

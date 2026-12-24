@@ -10,7 +10,7 @@ export const metadata = pageMeta({ title: 'About Frederique Bruell', description
 export default function About() {
   return (
     <>
-      <Cinema photo="armConnection" position="50% 27%">
+      <Cinema photo="armConnectionWide" position="88% 30%">
         <h1 className="h1">Dedicated to Coaching.<br />Shaped by Competition.</h1>
         <p className="lead">{about.intro}</p>
       </Cinema>
@@ -24,7 +24,7 @@ export default function About() {
         {about.story.map(p => <p key={p} className="lead">{p}</p>)}
       </Row>
 
-      <section className="light">
+      <section className="glow">
         <div className="wrap record">
           <div className="record-head"><h2 className="h2">Career highlights</h2></div>
           <ul>{highlights.map(h => <li key={h.title}><h3>{h.title}</h3><p>{h.body}</p></li>)}</ul>

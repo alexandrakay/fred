@@ -87,7 +87,7 @@ export const insights = [
   { cat: "Women's golf", title: 'Your first corporate golf outing', meta: 'ARTICLE · 4 MIN' },
 ];
 
-// Student testimonials from Frederique's own sheet, word for word. `highlight` is the phrase shown in color and must match the text exactly
+// Student testimonials from Frederique's own sheet, word for word. `highlight` is a phrase from the text that opens the longer quotes
 export const testimonials = [
   { name: 'Alexandra M.', text: 'With MS, I couldn’t feel the moves other coaches described. I nearly quit. Frederique kept trying new ways to explain movements until they finally worked for my body.', highlight: 'Frederique kept trying new ways to explain movements until they finally worked for my body.' },
   { name: 'Nick B.', text: 'Frederique isn’t just the golf coach you want—she’s the coach you need. Over the past year and a half, she has helped me better understand my golf swing, improve how I move, and become a more efficient player. With a focus on tightening my dispersion and creating more repeatable movement, I’ve gone from an 8 handicap to a +2. Just as importantly, we achieved pain-free golf and continued building from there. Frederique genuinely invests in her players and their improvement, and her level of care is second to none.', highlight: 'I’ve gone from an 8 handicap to a +2.' },

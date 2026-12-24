@@ -10,11 +10,11 @@ export const metadata = pageMeta({ title: 'Student Testimonials', description: '
 export default function Testimonials() {
   return (
     <>
-      <Cinema photo="filmingSwing" position="60% 40%">
+      <Cinema photo="filmingSwingWide" position="96% 40%">
         <h1 className="h1">What students <span className="script" style={{ fontSize: '1.15em' }}>say.</span></h1>
         <p className="lead">Seven golfers on their lessons with Frederique, in their own words.</p>
       </Cinema>
-      <section className="wrap section wall" aria-label="Testimonials">{testimonials.map(t => <Reveal key={t.name}><Quote {...t} /></Reveal>)}</section>
+      <section className="wrap wall" aria-label="Testimonials">{testimonials.map(t => <Reveal key={t.name}><Quote {...t} /></Reveal>)}</section>
       <Finale>Start with a <span className="script">conversation.</span></Finale>
     </>
   );
