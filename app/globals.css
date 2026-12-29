@@ -339,6 +339,10 @@ body:has(.cinema) .header[data-top=true]{background:transparent;border-color:tra
 /* Rotating headline word: rises in from below the baseline */
 .rotator{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .2em .08em;margin-inline:-.2em}
 .rotator-word{display:inline-block;animation:word-in .7s cubic-bezier(.2,.7,.2,1) both}
+.rotator-band{display:none}
+.cinema .rotator{position:relative;isolation:isolate;padding:0 .4em .16em;margin:0 -.4em -.08em}
+.cinema .rotator-band{display:block;position:absolute;z-index:-1;left:.4em;right:.2em;top:.58em;height:.48em;background:#5a0a20;transform-origin:0;animation:band-in .8s cubic-bezier(.7,0,.2,1) .15s both}
+@keyframes band-in{from{transform:scaleX(0)}}
 @keyframes word-in{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
 
 /* Story and video cards: the image is the hover feedback */
@@ -367,6 +371,6 @@ body:has(.cinema) .header[data-top=true]{background:transparent;border-color:tra
 @media (max-width:700px){.timeline li{grid-template-columns:1fr;gap:4px}}
 
 @media (prefers-reduced-motion:reduce){
-  .lit span,.fig-wrap .strobe line,.reveal .trace,.hero-photo,.hero-photo img,.rotator-word,.dialog[open],.dialog[open]::backdrop,.play.pulse{animation:none!important}
+  .lit span,.fig-wrap .strobe line,.reveal .trace,.hero-photo,.hero-photo img,.rotator-word,.rotator-band,.dialog[open],.dialog[open]::backdrop,.play.pulse{animation:none!important}
   .uncover .photo,.uncover .photo img,.coaching li a,.coaching-photo>div,.coaching-photo>div[data-on=true],.voices-stage blockquote,.voices-names button,.voices-names button::before,.arrow-link circle,.arrow-link path,.header,.mobile-menu,.mobile-menu nav a,.card-link .ph,.row{transition:none}
 }
